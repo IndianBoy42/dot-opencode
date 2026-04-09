@@ -2,7 +2,7 @@ SHOULD prefer the builtin tools read, write, edit, grep, glob, list over the bas
 
 ALWAYS batch tool calls as much as possible for efficiency.
 
-NEVER create summary documents in the filesystem unless _explicitly_ asked to. Talk directly to the user/parent agent.
+NEVER create superfluous summary documents in the filesystem unless _explicitly_ asked to. Talk directly to the user/parent agent.
 
 NEVER add comments describing what you changed to the code while changing. comments should provide context and describe WHY some code does what it does in the present tense
 

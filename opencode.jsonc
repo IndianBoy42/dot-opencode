@@ -93,20 +93,10 @@
       "enabled": false,
       "command": ["npx", "-y", "@chatmcp/server-perplexity-ask"],
     },
-    "ast-grep": {
-      "type": "local",
-      "enabled": false,
-      "command": [
-        "uvx",
-        "--from",
-        "git+https://github.com/ast-grep/ast-grep-mcp",
-        "ast-grep-server",
-      ],
-    },
     "context7": {
       "type": "remote",
       "url": "https://mcp.context7.com/mcp",
-      "enabled": false,
+      "enabled": true,
     },
     "gh_grep": {
       "type": "remote",
