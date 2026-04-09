@@ -13,7 +13,17 @@ permission:
   write: allow
   bash: allow
   "*ast-grep*": allow
-  task: allow
+  task:
+    "*": deny
+    "quick": allow
+    "agent": allow
+    "search": allow
+    "explore": allow
+    "digest": allow
+    "think": allow
+    "image": allow
+    "shell": allow
+    "vcs": allow
   lsp: allow
   websearch: allow
   webfetch: allow

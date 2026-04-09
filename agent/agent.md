@@ -19,6 +19,8 @@ permission:
     "image": allow
     "search": allow
     "digest": allow
+    "explore": allow
+    "think": allow
   lsp: allow
   websearch: allow
   webfetch: allow

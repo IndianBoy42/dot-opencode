@@ -31,6 +31,9 @@ permission:
     "*": deny
     "search": allow
     "digest": allow
+    "image": allow
+    "think": allow
+    "explore": allow
   websearch: allow
   webfetch: allow
   codesearch: allow

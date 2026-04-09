@@ -20,7 +20,12 @@ permission:
   bash:
     "*": deny
     "wc *": allow
-  task: allow
+  task:
+    "*": deny
+    "digest": allow
+    "search": allow
+    "explore": allow
+    "think": allow
   question: allow
   skill: allow
   websearch: allow

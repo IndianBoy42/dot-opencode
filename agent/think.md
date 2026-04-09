@@ -20,7 +20,11 @@ permission:
     ".opencode/**": allow
     "/tmp/**": allow
   bash: deny
-  task: deny
+  task:
+    "*": deny
+    "digest": allow
+    "search": allow
+    "explore": allow
   websearch: allow
   webfetch: allow
   codesearch: allow

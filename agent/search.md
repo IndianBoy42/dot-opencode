@@ -29,7 +29,10 @@ permission:
     "cut *": allow
     "zcat *": allow
     "zgrep *": allow
-  task: deny
+  task:
+    "*": deny
+    "digest": deny
+    "search": deny
   websearch: allow
   webfetch: allow
   codesearch: allow
