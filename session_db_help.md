@@ -1,5 +1,5 @@
-Full Session Transcript
-# Get all messages in a session with role and timestamps
+## Full Session Transcript
+### Get all messages in a session with role and timestamps
 opencode db "
   SELECT 
     id,
@@ -52,7 +52,7 @@ opencode db "
   ORDER BY m.time_created
 " --format json
 Simpler: Get Message with All Session Context
-# Get the target message details + all messages in that session
+## Get the target message details + all messages in that session
 opencode db "
   SELECT 
     m.id,
@@ -75,7 +75,7 @@ opencode db "
 " --format json
 Get Parts (Actual Message Content)
 Messages store their content in the part table:
-# Get text parts for a specific message
+### Get text parts for a specific message
 opencode db "
   SELECT 
     p.id,
@@ -86,7 +86,7 @@ opencode db "
     AND json_extract(p.data, '$.type') = 'text'
 " --format json
 Quick Session Info
-# Get session metadata
+### Get session metadata
 opencode db "
   SELECT id, title, directory, slug, 
     datetime(time_created/1000, 'unixepoch') as created,
@@ -94,7 +94,7 @@ opencode db "
   FROM session 
   WHERE id = 'ses_28dd6deb6ffeIpQ5DMIOs0MzSo'
 " --format json
-# Count messages in session
+### Count messages in session
 opencode db "
   SELECT 
     json_extract(data, '$.role') as role,

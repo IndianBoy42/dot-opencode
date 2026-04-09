@@ -1,2 +1,3 @@
 - add mcporter (replace mcp and all that)
 - overhaul the agents: https://github.com/alvinunreal/oh-my-opencode-slim
+- kimi vs mimo vs qwen3.6 vs gemma?

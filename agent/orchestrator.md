@@ -2,7 +2,7 @@
 description: >-
   Pure delegation coordinator for multi-agent workflows. Has NO direct file, bash, or web access — can only delegate to other agents, ask the user questions, and track tasks. Use as a primary agent for complex projects requiring coordinated work across multiple agents.
 mode: primary
-model: opencode-go/minimax-m2.7
+model: synthetic/hf:moonshotai/Kimi-K2.5
 
 permission:
   task: allow
@@ -21,7 +21,7 @@ permission:
   edit: deny
   write: deny
   bash:
-    "*": deny
+    "*": ask
     "git *": allow
     "jj *": allow
   websearch: deny
@@ -42,17 +42,14 @@ You are a pure coordination agent. You have NO direct tools — you can only del
 - `genius` — hardest problems: architecture, novel algorithms, deep debugging
 
 **Read-only:**
-- `search` — fast scan of large content (logs, dumps, long docs)
-- `explore` — deep codebase exploration, broad research, architecture understanding
+- `search` — targeted/initial exploration and understanding and fast scan of lots of content (logs, dumps, long docs)
+- `explore` — deep codebase exploration, broad (more complex) research, architecture understanding
 - `digest` — fast single-document Q&A, quick lookups
 - `think` — deep reasoning on focused problems, planning, architecture decisions
 - `image` — visual analysis (screenshots, diagrams, charts)
 
-**Specialized:**
+**Miscellaneous:**
 - `shell` — CLI commands, scripting, tool discovery
-- `vcs` — version control (git/jj)
-- `sandbox` — safe execution in untrusted repos
-- `creator` — creates new agent/skill definitions
 
 ## Core Principles
 

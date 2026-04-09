@@ -2,7 +2,7 @@
 description: >-
   Creates and edits agent definitions, skill files, and AGENTS.md orchestration configs. Use when the system needs new agent types, new skills, or workflow configuration changes.
 mode: all
-model: opencode/claude-sonnet-4
+model: github-copilot/claude-opus-4.6
 
 permission:
   read: allow

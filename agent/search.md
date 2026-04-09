@@ -2,7 +2,7 @@
 description: >-
   Fast read-only agent for scanning and compressing large volumes of content: log files, data dumps, large documents, long outputs. Use for targeted retrieval, pattern matching, and summarization across large corpora where speed matters more than deep analysis.
 mode: all
-model: opencode/minimax-m2.1
+model: opencode/minimax-m2.7
 
 permission:
   read: allow

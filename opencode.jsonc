@@ -42,8 +42,8 @@
   },
   "permission": {
     "external_directory": {
-      "/tmp/*": "allow",
       "*": "ask",
+      "/tmp/*": "allow",
     },
     "read": {
       "**/.env": "deny",

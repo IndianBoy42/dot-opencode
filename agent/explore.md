@@ -2,7 +2,7 @@
 description: >-
   Deep read-only agent for exploring large codebases and synthesizing information across many sources. Use for understanding architecture, broad research, codebase navigation, and any task requiring both large context and reasoning across many files. Can write markdown outputs.
 mode: all
-model: opencode/gemini-3-pro
+model: opencode/gemini-3.1-pro
 
 permission:
   read: allow
