@@ -40,6 +40,7 @@ permission:
   bash: ask
   task: deny
   websearch_cited: allow
+  websearch: allow
   webfetch: allow
   codesearch: allow
   skill: allow

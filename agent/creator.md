@@ -29,6 +29,7 @@ permission:
   question: allow
   skill: allow
   websearch_cited: allow
+  websearch: allow
   webfetch: allow
   codesearch: deny
   todowrite: deny

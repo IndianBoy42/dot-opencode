@@ -10,14 +10,18 @@
   "compaction": {
     "auto": false,
   },
+  "tools": {
+    "websearch": true,
+    "codesearch": true,
+  },
   "provider": {
-"openrouter": {
+    "openrouter": {
       "options": {
         "websearch_cited": {
-          "model": "openrouter/google/gemma-4-31b-it"
+          "model": "openrouter/google/gemma-4-31b-it",
           // "model": "xiaomi/mimo-v2-flash"
-        }
-      }
+        },
+      },
     },
     // "inception": {
     //   "models": {
@@ -51,6 +55,7 @@
   "permission": {
     "external_directory": {
       "*": "ask",
+      "/tmp": "allow",
       "/tmp/*": "allow",
     },
     "read": {
@@ -62,7 +67,7 @@
     // "@mohak34/opencode-notifier@latest",
     "file:///home/anshuman/.config/opencode/opencode-handoff/src/plugin.ts",
     "file:///home/anshuman/.config/opencode/opencode-btw/src/plugin.ts",
-    "opencode-websearch-cited@1.2.0"
+    "opencode-websearch-cited@1.2.0",
   ],
   "autoshare": false,
   "autoupdate": false,
@@ -96,7 +101,7 @@
     "context7": {
       "type": "remote",
       "url": "https://mcp.context7.com/mcp",
-      "enabled": true,
+      "enabled": false,
     },
     "gh_grep": {
       "type": "remote",

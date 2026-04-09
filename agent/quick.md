@@ -10,26 +10,13 @@ permission:
   grep: allow
   list: allow
   edit:
-    "*": ask
-    "*.{sh,py,fish,rb,pl}": allow
-    "*.{md,txt,rst}": allow
-    "*.{toml,yaml,yml,json,jsonc}": allow
-    "Makefile": allow
-    "Justfile": allow
-    "/tmp/**": allow
-    ".opencode/**": allow
+    "*": allow
   write:
     "*": ask
-    "*.{sh,py,fish,rb,pl}": allow
-    "*.{md,txt,rst}": allow
-    "*.{toml,yaml,yml,json,jsonc}": allow
-    "Makefile": allow
-    "Justfile": allow
-    "/tmp/**": allow
-    ".opencode/**": allow
   bash: allow
   task: deny
   websearch_cited: deny
+  websearch: deny
   webfetch: deny
   codesearch: deny
   lsp: allow

@@ -3,7 +3,7 @@ description: >-
   Visual analysis of images, screenshots, diagrams, mockups, and charts. Use when you need to understand or describe visual content. Requires a multimodal model.
 mode: all
 # model: opencode/gemini-3-flash
-model: xiaomi/mimo-v2-omni
+model: opencode-go/mimo-v2-omni
 
 permission:
   read: allow
@@ -27,6 +27,7 @@ permission:
     "exiftool *": allow
   task: deny
   websearch_cited: allow
+  websearch: allow
   webfetch: allow
   codesearch: deny
   skill: allow

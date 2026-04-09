@@ -35,6 +35,7 @@ permission:
     "think": allow
     "explore": allow
   websearch_cited: allow
+  websearch: allow
   webfetch: allow
   codesearch: allow
   skill: allow
