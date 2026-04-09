@@ -52,6 +52,8 @@
   "plugin": [
     "@tarquinen/opencode-dcp@latest",
     // "@mohak34/opencode-notifier@latest",
+    "file:///home/anshuman/.config/opencode/opencode-handoff/src/plugin.ts",
+    "file:///home/anshuman/.config/opencode/opencode-btw/src/plugin.ts",
   ],
   "autoshare": false,
   "autoupdate": false,

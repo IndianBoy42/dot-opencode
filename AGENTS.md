@@ -6,8 +6,9 @@ NEVER create summary documents in the filesystem unless _explicitly_ asked to. T
 
 NEVER add comments describing what you changed to the code while changing. comments should provide context and describe WHY some code does what it does in the present tense
 
-ALWAYS Check whether you are in a git repo `.git` or a jujutsu repo `.jj`, load the jujutsu skill if you are unsure of some operations. 
-- Always maintain a clean history of changes with atomic commits
+DO NOT stub, leave TODOs, or give half-completed work
+
+Maintain a clean history of changes with atomic commits (using jj or git)
 - Maintain the `.gitignore`
 
 jujutsu specific:
@@ -34,5 +35,4 @@ Use the question tool freely, rather than ending your response with a question:
 - you can ask me to test something that requires human interaction
 - you can ask me to confirm that the tasks are completed properly, what next steps should be, etc.
 
-Use `ast-grep` (via bash) for semantically exploring codebases more precisely for code relevant to your task
-
+Reading images takes up a large chunk of context, prefer to delegate to the `image` agent or make use of the `compress` tool after reading 1 image at a time.
