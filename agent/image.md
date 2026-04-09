@@ -26,7 +26,7 @@ permission:
     "identify *": allow
     "exiftool *": allow
   task: deny
-  websearch: allow
+  websearch_cited: allow
   webfetch: allow
   codesearch: deny
   skill: allow

@@ -11,6 +11,14 @@
     "auto": false,
   },
   "provider": {
+"openrouter": {
+      "options": {
+        "websearch_cited": {
+          "model": "openrouter/google/gemma-4-31b-it"
+          // "model": "xiaomi/mimo-v2-flash"
+        }
+      }
+    },
     // "inception": {
     //   "models": {
     //     "mercury-2": {
@@ -54,6 +62,7 @@
     // "@mohak34/opencode-notifier@latest",
     "file:///home/anshuman/.config/opencode/opencode-handoff/src/plugin.ts",
     "file:///home/anshuman/.config/opencode/opencode-btw/src/plugin.ts",
+    "opencode-websearch-cited@1.2.0"
   ],
   "autoshare": false,
   "autoupdate": false,

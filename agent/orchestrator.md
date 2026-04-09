@@ -26,7 +26,7 @@ permission:
     "*": ask
     "git *": allow
     "jj *": allow
-  websearch: deny
+  websearch_cited: deny
   webfetch: deny
   codesearch: deny
   lsp: deny

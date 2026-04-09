@@ -29,7 +29,7 @@ permission:
     ".opencode/**": allow
   bash: allow
   task: deny
-  websearch: deny
+  websearch_cited: deny
   webfetch: deny
   codesearch: deny
   lsp: allow

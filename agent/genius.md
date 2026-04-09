@@ -25,7 +25,7 @@ permission:
     "shell": allow
     "vcs": allow
   lsp: allow
-  websearch: allow
+  websearch_cited: allow
   webfetch: allow
   codesearch: allow
   skill: allow

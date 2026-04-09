@@ -13,7 +13,7 @@ permission:
   write: ask
   bash: ask
   task: deny
-  websearch: allow
+  websearch_cited: allow
   webfetch: allow
   codesearch: allow
   skill: allow

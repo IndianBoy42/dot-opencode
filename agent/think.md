@@ -25,7 +25,7 @@ permission:
     "digest": allow
     "search": allow
     "explore": allow
-  websearch: allow
+  websearch_cited: allow
   webfetch: allow
   codesearch: allow
   skill: allow

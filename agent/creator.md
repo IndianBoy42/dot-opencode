@@ -28,7 +28,7 @@ permission:
     "think": allow
   question: allow
   skill: allow
-  websearch: allow
+  websearch_cited: allow
   webfetch: allow
   codesearch: deny
   todowrite: deny
