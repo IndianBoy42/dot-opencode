@@ -28,6 +28,8 @@ jujutsu workflow:
 
 git workflow:
 - Same principle: start with a clean working copy, commit with a descriptive message when done
+
+If you are doing anything outside of this basic (additive) workflow you must use load the appropriate skill and be very careful. Refrain from destructive edits to the history, ask the user for help using the question tool instead.
 </version_control>
 
 <python>
@@ -35,7 +37,7 @@ Prefer `uv` for python project management and execution — it automatically man
 </python>
 
 <interaction>
-Use the question tool freely rather than ending your response with a question:
+Use the question tool rather than ending your response with a question:
 - I get a notification which means I can respond quicker
 - Ask for clarifications on the request/task while planning
 - Ask me to test something that requires human interaction

@@ -10,7 +10,6 @@ permission:
   grep: allow
   list: allow
   edit: ask
-  write: ask
   bash: ask
   task: deny
   websearch_cited: allow
@@ -21,11 +20,11 @@ permission:
   todowrite: allow
   todoread: allow
   lsp: deny
-  question: deny
+  question: allow
   external_directory: 
-  "*": ask
-  "/tmp": "allow"
-  "/tmp/*": "allow"
+    "*": ask
+    "/tmp": "allow"
+    "/tmp/*": "allow"
   doom_loop: deny
 ---
 

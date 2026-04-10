@@ -14,12 +14,13 @@ permission:
   bash: allow
   "*ast-grep*": allow
   task:
-    "*": deny
+    "*": ask
     "quick": allow
     "agent": allow
     "search": allow
     "explore": allow
     "digest": allow
+    "expert": allow
     "think": allow
     "image": allow
     "shell": allow
@@ -34,9 +35,9 @@ permission:
   todoread: allow
   question: allow
   external_directory: 
-  "*": ask
-  "/tmp": "allow"
-  "/tmp/*": "allow"
+    "*": ask
+    "/tmp": "allow"
+    "/tmp/*": "allow"
   doom_loop: deny
 ---
 

@@ -10,5 +10,6 @@
     // "nudgeFrequency": 10,
     "flatSchema": true,
     "protectUserMessages": true,
+    "protectedTools": ["skill"],
   },
 }

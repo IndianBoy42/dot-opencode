@@ -15,11 +15,6 @@ permission:
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
-  write:
-    "*": ask
-    "**/*.md": allow
-    ".opencode/**": allow
-    "/tmp/**": allow
   bash: 
     "*": ask
     "ast-grep *": allow
@@ -55,8 +50,8 @@ permission:
   skill: allow
   todowrite: allow
   todoread: allow
-  lsp: deny
-  question: deny
+  lsp: allow
+  question: allow
   external_directory: allow
   doom_loop: deny
 ---

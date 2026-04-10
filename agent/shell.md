@@ -23,20 +23,6 @@ permission:
     "/tmp/**": allow
     ".opencode/**": allow
     "scripts/**": allow
-  write:
-    "*": ask
-    "*.{sh,bash,zsh,fish}": allow
-    "*.py": allow
-    "Makefile": allow
-    "*.make": allow
-    "Justfile": allow
-    "*.just": allow
-    "CMakeLists.txt": allow
-    "*.cmake": allow
-    "*.{toml,yaml,yml}": allow
-    "/tmp/**": allow
-    ".opencode/**": allow
-    "scripts/**": allow
   bash: 
     "*": ask
     "*test*": allow
@@ -68,11 +54,11 @@ permission:
   todowrite: deny
   todoread: deny
   lsp: deny
-  question: deny
+  question: allow
   external_directory: 
-  "*": ask
-  "/tmp": "allow"
-  "/tmp/*": "allow"
+    "*": ask
+    "/tmp": "allow"
+    "/tmp/*": "allow"
   doom_loop: deny
 ---
 

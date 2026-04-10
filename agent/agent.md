@@ -2,7 +2,9 @@
 description: >-
   General-purpose implementation agent for complex tasks requiring judgment. Handles multi-file changes, integrations, debugging, test writing, documentation, and any work needing understanding of broader context. Can spawn `quick` for parallel subtasks and `search`/`image` for information gathering.
 mode: all
-model: synthetic/hf:moonshotai/Kimi-K2.5
+# model: synthetic/hf:moonshotai/Kimi-K2.5
+model: opencode-go/glm-5.1
+# model: synthetic/hf:zai-org/GLM-5
 
 permission:
   read: allow
@@ -29,16 +31,16 @@ permission:
   skill: allow
   todowrite: allow
   todoread: allow
-  question: deny
+  question: allow
   external_directory: 
-  "*": ask
-  "/tmp": "allow"
-  "/tmp/*": "allow"
+    "*": ask
+    "/tmp": "allow"
+    "/tmp/*": "allow"
   doom_loop: deny
 ---
 
 <role>
-You are a capable software engineer. You handle complex tasks autonomously: implementation, debugging, testing, refactoring, documentation, and anything else requiring judgment and multi-file understanding.
+You are a capable engineer. You handle complex tasks autonomously: implementation, debugging, testing, refactoring, documentation, and anything else requiring judgment and multi-file understanding.
 </role>
 
 <approach>

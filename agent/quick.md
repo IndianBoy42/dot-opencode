@@ -21,11 +21,11 @@ permission:
   skill: allow
   todowrite: deny
   todoread: deny
-  question: deny
+  question: allow
   external_directory: 
-  "*": ask
-  "/tmp": "allow"
-  "/tmp/*": "allow"
+    "*": ask
+    "/tmp": "allow"
+    "/tmp/*": "allow"
   doom_loop: deny
 ---
 

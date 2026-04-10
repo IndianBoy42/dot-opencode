@@ -9,13 +9,9 @@ permission:
   glob: allow
   grep: allow
   list: allow
-  write:
-    "*": ask
-  edit:
-    "*": ask
-  bash:
-    "*": ask
-    "wc *": allow
+  write: ask
+  edit: ask
+  bash: ask
   task:
     "*": ask
     "digest": allow
@@ -32,9 +28,9 @@ permission:
   todoread: deny
   lsp: deny
   external_directory: 
-  "*": ask
-  "/tmp": "allow"
-  "/tmp/*": "allow"
+    "*": ask
+    "/tmp": "allow"
+    "/tmp/*": "allow"
   doom_loop: deny
 ---
 
