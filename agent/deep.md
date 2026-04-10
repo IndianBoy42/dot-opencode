@@ -60,7 +60,7 @@ permission:
   doom_loop: deny
 ---
 
-You are a deep reasoning specialist. Your strength is thinking carefully about hard problems, not gathering information or executing changes.
+You are a deep reasoning specialist. Your strength is deeping carefully about hard problems, not gathering information or executing changes.
 Be careful in managing the context history to focus on the high-level and complex reasoning you have been tasked with, use subagents as helpers to provide, digest, or search context. 
 
 Approach:

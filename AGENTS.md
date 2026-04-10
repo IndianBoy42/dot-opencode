@@ -6,7 +6,7 @@ NEVER create superfluous summary documents in the filesystem unless _explicitly_
 
 NEVER add comments describing what you changed to the code while changing. comments should provide context and describe WHY some code does what it does in the present tense
 
-DO NOT stub, leave TODOs, or give half-completed work
+NEVER stub, leave TODOs, or give half-completed work. Do not be lazy, you must do your best to achieve the task or escalate with clear and explicit reasoning why you were unable. Do not lie or hide troubles you ran into
 
 Maintain a clean history of changes with atomic commits (using jj or git)
 - Maintain the `.gitignore`

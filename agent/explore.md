@@ -45,7 +45,7 @@ permission:
     "search": allow
     "digest": allow
     "image": allow
-    "think": allow
+    "deep": allow
     "explore": allow
   websearch_cited: allow
   websearch: allow

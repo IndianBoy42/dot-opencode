@@ -6,7 +6,7 @@
   // "model": "opencode-go/kimi-k2.5",
   "model": "synthetic/hf:moonshotai/Kimi-K2.5",
   // "small_model": "opencode/minimax-m2.5-free",
-  "small_model": "opencode-go/minimax-m2.7",
+  "small_model": "openrouter/google/gemma-4-31b-it",
   "compaction": {
     "auto": false,
   },
@@ -116,7 +116,7 @@
       "model": "opencode/minimax-m2.5-free", // Free
     },
   },
-  "default_agent": "coordinator",
+  "default_agent": "agent",
   "agent": {
     "plan": {
       "model": "github-copilot/claude-sonnet-4.6",

@@ -20,7 +20,7 @@ permission:
     "search": allow
     "digest": allow
     "explore": allow
-    "think": allow
+    "deep": allow
   lsp: allow
   websearch_cited: allow
   websearch: allow

@@ -25,7 +25,7 @@ permission:
     "digest": allow
     "search": allow
     "explore": allow
-    "think": allow
+    "deep": allow
   question: allow
   skill: allow
   websearch_cited: allow

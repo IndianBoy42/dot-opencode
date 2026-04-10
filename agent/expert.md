@@ -14,7 +14,7 @@ permission:
   bash: allow
   "*ast-grep*": allow
   task:
-    "*": ask
+    "*": deny
     "quick": allow
     "agent": allow
     "search": allow
