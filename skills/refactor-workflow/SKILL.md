@@ -9,9 +9,9 @@ description: >-
 
 Methodology for safe, systematic code transformation.
 
-## Four-Phase Process
+<methodology>
 
-### Phase 1: Assessment
+## Phase 1: Assessment
 
 Before touching code:
 1. **Scope**: what needs to change and why
@@ -20,7 +20,7 @@ Before touching code:
 4. **Risk**: identify high-risk areas (public APIs, concurrent code, security paths)
 5. **Success criteria**: tests pass, lint clean, behavior preserved
 
-### Phase 2: Strategy
+## Phase 2: Strategy
 
 Choose the right tool:
 
@@ -41,7 +41,7 @@ Choose the right tool:
 - Changes requiring understanding of business logic
 - Small, isolated modifications
 
-### Phase 3: Execution
+## Phase 3: Execution
 
 Iterate in small, verifiable chunks:
 1. Make ONE logical change
@@ -50,15 +50,16 @@ Iterate in small, verifiable chunks:
 4. Commit progress
 5. Repeat
 
-### Phase 4: Verification
+## Phase 4: Verification
 
 1. Full test suite — catch regressions
 2. Static analysis — lint, type-check
 3. Behavioral verification — confirm no unintended changes
 4. Review the full diff — ensure changes match intent
 
-## Risk Tiers
+</methodology>
 
+<risk_tiers>
 **High risk** (extra caution required):
 - Public APIs / exported functions
 - Core data structures
@@ -75,11 +76,12 @@ Iterate in small, verifiable chunks:
 - Internal implementation details with few callers
 - Formatting / style changes
 - Documentation updates
+</risk_tiers>
 
-## Constraints
-
-- Never refactor without understanding the codebase structure first
-- Never skip verification, even for "simple" changes
-- Never mix refactoring with feature additions in the same commit
-- Never leave the codebase in a broken state
+<constraints>
+- Understand codebase structure before beginning any refactoring
+- Verify every change, even those that seem simple
+- Keep refactoring and feature work in separate commits
+- Leave the codebase in a working state after every step
 - Correctness over speed — always
+</constraints>

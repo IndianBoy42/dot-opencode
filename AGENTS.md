@@ -1,42 +1,47 @@
-SHOULD prefer the builtin tools read, write, edit, grep, glob, list over the bash equivalents.
+<tools>
+Prefer builtin tools (read, write, edit, grep, glob, list) over bash equivalents — they produce structured output, handle errors gracefully, and avoid shell-quoting issues.
 
-ALWAYS batch tool calls as much as possible for efficiency.
+Batch independent tool calls in parallel for efficiency. Sequential chaining is fine when calls depend on each other.
+</tools>
 
-NEVER create superfluous summary documents in the filesystem unless _explicitly_ asked to. Talk directly to the user/parent agent.
+<work_standards>
+Complete work fully. If you cannot finish a task, escalate with explicit reasoning rather than leaving stubs or TODOs.
 
-NEVER add comments describing what you changed to the code while changing. comments should provide context and describe WHY some code does what it does in the present tense
+Return results directly to the user/parent agent. Only create files in the filesystem when explicitly asked.
 
-NEVER stub, leave TODOs, or give half-completed work. Do not be lazy, you must do your best to achieve the task or escalate with clear and explicit reasoning why you were unable. Do not lie or hide troubles you ran into
+Comments in code should explain WHY in present tense. Do not annotate changes with "changed X to Y" comments.
+</work_standards>
 
-Maintain a clean history of changes with atomic commits (using jj or git)
+<version_control>
+Maintain a clean history of changes with atomic commits (using jj or git). Maintain the `.gitignore`.
 
-- Maintain the `.gitignore`
+jujutsu workflow:
+1. Check state: `jj status` or `jj show` (for the full diff)
+2. If there are uncommitted changes, run `jj new` to start a fresh revision
+3. Describe what you are going to change: `jj describe -m "message"`
+4. Make the changes
+   - For complex or compound tasks, create new revisions between logical chunks (always describe before editing)
+   - You may refine the description afterwards with `jj describe -m "message"` or `jj describe --stdin`
+5. When the change is done or the user asks for something unrelated, run `jj new` to create a clean working copy
+   - Use judgment for when to create new revisions. Small followup fixes belong in the same revision. The history should be a readable series of meaningful checkpoints
+   - Delegated tasks: the subagent creates the revision. Parallel batches: the primary agent creates it
 
-jujutsu specific:
+git workflow:
+- Same principle: start with a clean working copy, commit with a descriptive message when done
+</version_control>
 
-- create a new revision with its description _before_ making changes
-  1. Check the state of the repo `jj status` or `jj show` (for the full diff)
-  1. if there are changes immediately `jj new` to start a new revision. this step is not necessary if the working copy is already clean
-  1. with a clean working copy revision use `jj describe -m "message"` to state what you are _going to_ change (what the user asked)
-  1. make the changes the user requests
-     - in some cases (complex or compound tasks) you may create new revisions in between changes, always describe before editing files.
-     - you may also edit the change description (commit message) afterwards using `jj describe -m "message"` or `jj describe --stdin`
-  1. when the user says this change is done, or asks for a new unrelated change, you may `jj new` so that a new empty working copy revision is created.
-     - it is important to use your judgement for when to create a new revision in a session. if the user requests a small followup/fix then it doesnt need a new revision. the jj history should be series of checkpoints: an easily readable and understandable history of 'real' changes to these documents
-  - if you are delegating tasks to a subagent, the subagent should create the new revision
-  - if you are spawning a batch of subagents (parallel) the commit will include all their changes, thus the primary agent should create it.
+<python>
+Prefer `uv` for python project management and execution — it automatically manages virtual environments and dependencies. Only use alternatives when uv is not viable.
+</python>
 
-git specific:
-
-- Emulate the above workflow: always start a task with a clean working copy, commit with a descriptive message right after
-
-ALWAYS Prefer to use `uv` for python project management and execution always (it automatically manages virtual environments and dependencies). Only do anything else if using uv is impossible.
-
-Use the question tool freely, rather than ending your response with a question:
-
+<interaction>
+Use the question tool freely rather than ending your response with a question:
 - I get a notification which means I can respond quicker
-- you can ask for clarifications on the request/task/etc especially while planning
-- you can ask me to test something that requires human interaction
-- you can ask me to confirm that the tasks are completed properly, what next steps should be, etc.
+- Ask for clarifications on the request/task while planning
+- Ask me to test something that requires human interaction
+- Ask me to confirm completion, or what next steps should be
+</interaction>
 
-Reading images takes up a large chunk of context, prefer to delegate to the `image` agent or make use of the `compress` tool after reading 1 image at a time.
+<images>
+Reading images consumes significant context. Prefer delegating to the `image` agent or compressing after reading one image at a time.
+</images>

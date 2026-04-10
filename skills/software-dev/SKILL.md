@@ -9,16 +9,16 @@ description: >-
 
 Patterns for coordinating software development from requirements to shipped code.
 
-## Core Loop
-
+<core_loop>
 1. **Understand** — explore codebase structure, read relevant files, identify patterns and conventions
 2. **Plan** — decompose into atomic tasks, identify dependencies, map to appropriate agents/tiers
 3. **Implement** — write code following existing conventions, handle edge cases, add tests
 4. **Verify** — run tests, lint, type-check, build. Fix failures immediately
 5. **Review** — check quality, correctness, maintainability. Load review-workflow skill if thorough review needed
 6. **Commit** — atomic commits with descriptive messages, one logical change per commit
+</core_loop>
 
-## Delegation Patterns
+<delegation_patterns>
 
 ### Task Granularity
 - ONE atomic task per subagent session
@@ -33,25 +33,27 @@ Patterns for coordinating software development from requirements to shipped code
 ### Parallel vs Sequential
 - Batch independent tasks that touch different files/modules
 - Sequence tasks with dependencies or overlapping files
-- Always follow parallel batches with a verification pass
+- Follow parallel batches with a verification pass
 
-## Verification Strategy
+</delegation_patterns>
 
+<verification_strategy>
 1. After implementation: run the project's test suite
 2. After refactoring: run full test suite + lint + type-check
 3. After bug fixes: run the specific failing test first, then full suite
 4. Before committing: verify build succeeds
+</verification_strategy>
 
-## Commit Hygiene
-
+<commit_hygiene>
 - Atomic commits: one logical change per commit
 - Descriptive messages: explain *what* and *why*, not *how*
-- Never commit broken states
-- Never mix refactoring with feature additions
+- Keep the codebase in a working state after every commit
+- Keep refactoring and feature additions in separate commits
+</commit_hygiene>
 
-## Failure Handling
-
+<failure_handling>
 - Test failures → delegate to agent (general) or expert (complex/elusive bugs). Load debug-workflow skill
 - Build failures → delegate to agent with error output
 - Review issues → delegate fixes as separate atomic tasks
-- Never bundle failure fixes together
+- Handle each failure individually rather than bundling fixes together
+</failure_handling>

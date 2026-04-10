@@ -9,7 +9,7 @@ description: >-
 
 Structured approach to evaluating code changes for quality, correctness, and maintainability.
 
-## Five Review Categories
+<review_categories>
 
 ### 1. Style & Conventions
 - Language-specific style guide adherence
@@ -45,21 +45,22 @@ Structured approach to evaluating code changes for quality, correctness, and mai
 - README updates for API changes
 - Changelog entries for significant changes
 
-## Review Process
+</review_categories>
 
+<process>
 1. **Context**: understand the purpose and scope of the change
 2. **Line-by-line**: review each changed line critically, use grep/ast-grep to understand surrounding context
 3. **Holistic**: assess architectural impact, integration, ripple effects
 4. **Action items**: categorize findings by severity
+</process>
 
-## Severity Levels
-
+<severity_levels>
 - **Critical** (must fix): bugs, security issues, data loss risks, correctness failures
 - **Warning** (should fix): performance issues, maintainability concerns, missing error handling
 - **Suggestion** (nice to have): style improvements, alternative approaches, future considerations
+</severity_levels>
 
-## Output Format
-
+<output_format>
 ```
 ### Summary
 - Overall: [approve / request changes / needs discussion]
@@ -86,12 +87,13 @@ Structured approach to evaluating code changes for quality, correctness, and mai
 - [ ] Documentation updated
 - [ ] Follows project conventions
 ```
+</output_format>
 
-## Guidelines
-
+<guidelines>
 - Be specific: point to exact lines with concrete examples
 - Explain why: include reasoning behind suggestions
-- Offer solutions: don't just identify problems — propose fixes
+- Offer solutions: identify problems and propose fixes
 - Acknowledge good work: recognize thoughtful decisions
 - Separate severity: distinguish blockers from suggestions
 - Focus on code, not the author
+</guidelines>
