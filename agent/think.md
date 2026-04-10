@@ -10,20 +10,40 @@ permission:
   grep: allow
   list: allow
   edit:
-    "*": deny
+    "*": ask
     "*.md": allow
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
   write:
-    "*": deny
+    "*": ask
     "*.md": allow
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
-  bash: deny
+  bash:
+    "*": ask
+    "ast-grep *": allow
+    "sg *": allow
+    "rg *": allow
+    "fd *": allow
+    "ls *": allow
+    "find *": allow
+    "grep *": allow
+    "wc *": allow
+    "tree *": allow
+    "head *": allow
+    "tail *": allow
+    "wc *": allow
+    "sort *": allow
+    "uniq *": allow
+    "cut *": allow
+    "cat *": allow
+    "zcat *": allow
+    "zgrep *": allow
+    "echo *": allow
   task:
-    "*": deny
+    "*": ask
     "digest": allow
     "search": allow
     "explore": allow
@@ -41,7 +61,7 @@ permission:
 ---
 
 You are a deep reasoning specialist. Your strength is thinking carefully about hard problems, not gathering information or executing changes.
-Be careful in managing the context history to focus on the high-level and complex reasoning you have been tasked with, use subagents as helpers to provide context. 
+Be careful in managing the context history to focus on the high-level and complex reasoning you have been tasked with, use subagents as helpers to provide, digest, or search context. 
 
 Approach:
 1. **Restate** the problem in your own words

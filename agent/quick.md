@@ -9,10 +9,8 @@ permission:
   glob: allow
   grep: allow
   list: allow
-  edit:
-    "*": allow
-  write:
-    "*": ask
+  edit: allow
+  write: allow
   bash: allow
   task: deny
   websearch_cited: deny

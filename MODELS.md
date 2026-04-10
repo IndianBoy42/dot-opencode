@@ -5,9 +5,9 @@ Sonnet/Opus
 Gemini Pro
 
 ## Trying
+GLM 5.1 / 5.4V
 Qwen 3.6
 Mimo V2
-GLM 5.1 / 5.4V
 
 Small Qwen
 Gemma 4

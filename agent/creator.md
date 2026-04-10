@@ -18,10 +18,10 @@ permission:
     "~/.config/opencode/**": allow
     ".opencode/**": allow
   bash:
-    "*": deny
+    "*": ask
     "wc *": allow
   task:
-    "*": deny
+    "*": ask
     "digest": allow
     "search": allow
     "explore": allow

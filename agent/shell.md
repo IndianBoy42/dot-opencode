@@ -37,7 +37,28 @@ permission:
     "/tmp/**": allow
     ".opencode/**": allow
     "scripts/**": allow
-  bash: ask
+  bash: 
+    "*": ask
+    "*test*": allow
+    "ast-grep *": allow
+    "sg *": allow
+    "rg *": allow
+    "fd *": allow
+    "ls *": allow
+    "find *": allow
+    "grep *": allow
+    "wc *": allow
+    "tree *": allow
+    "head *": allow
+    "tail *": allow
+    "wc *": allow
+    "sort *": allow
+    "uniq *": allow
+    "cut *": allow
+    "cat *": allow
+    "zcat *": allow
+    "zgrep *": allow
+    "echo *": allow
   task: deny
   websearch_cited: allow
   websearch: allow

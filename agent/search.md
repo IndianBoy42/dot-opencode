@@ -10,27 +10,38 @@ permission:
   grep: allow
   list: allow
   edit:
-    "*": deny
+    "*": ask
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
   write:
-    "*": deny
+    "*": ask
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
   bash:
-    "*": deny
+    "*": ask
+    "ast-grep *": allow
+    "sg *": allow
+    "rg *": allow
+    "fd *": allow
+    "ls *": allow
+    "find *": allow
+    "grep *": allow
+    "wc *": allow
+    "tree *": allow
     "head *": allow
     "tail *": allow
     "wc *": allow
     "sort *": allow
     "uniq *": allow
     "cut *": allow
+    "cat *": allow
     "zcat *": allow
     "zgrep *": allow
+    "echo *": allow
   task:
-    "*": deny
+    "*": ask
     "digest": deny
     "search": deny
   websearch_cited: allow

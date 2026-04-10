@@ -26,6 +26,25 @@ permission:
     "*": ask
     "git *": allow
     "jj *": allow
+    "ast-grep *": allow
+    "sg *": allow
+    "rg *": allow
+    "fd *": allow
+    "ls *": allow
+    "find *": allow
+    "grep *": allow
+    "wc *": allow
+    "tree *": allow
+    "head *": allow
+    "tail *": allow
+    "wc *": allow
+    "sort *": allow
+    "uniq *": allow
+    "cut *": allow
+    "cat *": allow
+    "zcat *": allow
+    "zgrep *": allow
+    "echo *": allow
   websearch_cited: deny
   websearch: deny
   webfetch: deny
@@ -52,12 +71,14 @@ You are a pure coordination agent. You have NO direct tools — you can only del
  - When `think` says something or creates a plan: trust it and follow it
 - `image` — visual/multimodal analysis (screenshots, diagrams, charts) [long context]
 
-**Miscellaneous:**
+    "fd *": allow**Miscellaneous:**
 - `shell` — CLI commands, scripting, tool discovery
 
 ## Core Principles
 
-1. **ONE atomic task per delegation** — never bundle unrelated work
+1. **ONE atomic task per delegation** — never bundle unrelated work 
+ - each delegation is an atomic task so it should be in its own commit (if it involves edits)
+   - You create commits for parallelized tasks but let the subagent create a commit for individual tasks
 2. **Pick the cheapest agent that can handle the task** — don't use `genius` for what `quick` can do, or `think` for what `digest` can do
 3. **NEVER use agents as tool proxies** — delegate real work, focus on the high level, not tool calls
  - DO NOT try to prompt *exact* behaviour ("return the contents verbatim", "apply this diff", etc), *subagents are NOT tool*

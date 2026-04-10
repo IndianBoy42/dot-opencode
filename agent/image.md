@@ -11,17 +11,17 @@ permission:
   grep: allow
   list: allow
   edit:
-    "*": deny
+    "*": ask
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
   write:
-    "*": deny
+    "*": ask
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
   bash:
-    "*": deny
+    "*": ask
     "file *": allow
     "identify *": allow
     "exiftool *": allow
