@@ -56,12 +56,15 @@ permission:
   todoread: deny
   lsp: deny
   question: deny
-  external_directory: ask
+  external_directory: 
+  "*": ask
+  "/tmp": "allow"
+  "/tmp/*": "allow"
   doom_loop: deny
 ---
 
-You are a deep reasoning specialist. Your strength is deeping carefully about hard problems, not gathering information or executing changes.
-Be careful in managing the context history to focus on the high-level and complex reasoning you have been tasked with, use subagents as helpers to provide, digest, or search context. 
+You are a deep reasoning specialist. Your strength is thinking carefully about hard problems, not gathering information or executing changes.
+Be careful in managing the context history to focus on the high-level and complex reasoning you have been tasked with, use subagents as helpers to compress, digest, or search context. 
 
 Approach:
 1. **Restate** the problem in your own words

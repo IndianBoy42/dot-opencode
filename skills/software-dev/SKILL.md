@@ -28,7 +28,7 @@ Patterns for coordinating software development from requirements to shipped code
 ### Tier Selection
 - **quick**: isolated, well-defined tasks with complete context. Single functions, config changes, simple edits
 - **agent**: complex implementation requiring judgment. Multi-file changes, integrations, debugging
-- **genius**: architectural decisions, novel algorithms, complex multi-system coordination
+- **expert**: architectural decisions, novel algorithms, complex multi-system coordination
 
 ### Parallel vs Sequential
 - Batch independent tasks that touch different files/modules
@@ -51,7 +51,7 @@ Patterns for coordinating software development from requirements to shipped code
 
 ## Failure Handling
 
-- Test failures → delegate to agent (general) or genius (complex/elusive bugs). Load debug-workflow skill
+- Test failures → delegate to agent (general) or expert (complex/elusive bugs). Load debug-workflow skill
 - Build failures → delegate to agent with error output
 - Review issues → delegate fixes as separate atomic tasks
 - Never bundle failure fixes together

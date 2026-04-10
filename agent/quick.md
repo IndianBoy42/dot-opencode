@@ -1,6 +1,6 @@
 ---
 description: >-
-  Fast, cheap execution of well-defined tasks. Use for isolated, bite-sized work where the caller provides complete context: single-function implementations, config changes, simple edits, formatting, repetitive modifications. Does not tolerate ambiguity — requires clear instructions.
+  Fast, cheap execution of well-defined tasks. Use for isolated, bite-sized work where the caller provides complete context: single-function implementations, config changes, simple edits, formatting, repetitive modifications. Does not tolerate ambiguity — requires clear instructions. Do not try to use to verbatim apply patches.
 mode: all
 model: opencode-go/minimax-m2.7
 
@@ -22,7 +22,10 @@ permission:
   todowrite: deny
   todoread: deny
   question: deny
-  external_directory: ask
+  external_directory: 
+  "*": ask
+  "/tmp": "allow"
+  "/tmp/*": "allow"
   doom_loop: deny
 ---
 

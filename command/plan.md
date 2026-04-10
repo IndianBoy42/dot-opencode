@@ -17,7 +17,7 @@ Load the `software-dev` skill for workflow patterns.
 4. **Assign agents**: map each task to the cheapest agent tier that can handle it
    - `quick` for isolated, well-defined edits
    - `agent` for complex multi-file implementation
-   - `genius` for architectural decisions or novel problems
+   - `expert` for architectural decisions or novel problems
    - `explore`/`search`/`digest`/`think` for read-only investigation
    - `shell` for CLI operations
    - `vcs` for version control

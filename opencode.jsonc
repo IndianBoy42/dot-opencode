@@ -60,6 +60,7 @@
     },
     "read": {
       "**/.env": "deny",
+      ".env": "deny",
     },
   },
   "plugin": [
@@ -120,6 +121,9 @@
   "agent": {
     "plan": {
       "model": "github-copilot/claude-sonnet-4.6",
+    },
+    "explore": {
+      "mode": "all",
     },
   },
 }

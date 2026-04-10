@@ -11,6 +11,7 @@ permission:
   list: allow
   edit:
     "*": ask
+    "*.md": allow
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
@@ -19,7 +20,7 @@ permission:
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
-  bash:
+  bash: 
     "*": ask
     "ast-grep *": allow
     "sg *": allow

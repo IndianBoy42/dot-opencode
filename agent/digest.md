@@ -1,6 +1,6 @@
 ---
 description: >-
-  Fast read-only agent for quick, focused tasks: single-document summarization, targeted Q&A, short lookups, extracting specific details, or converting pdfs/htmls/etc to md/txt. Use when the context is small and the task is straightforward — the cheapest option for simple read-only work.
+  Fast read-only agent for quick, focused tasks: single-document summarization, targeted Q&A, short lookups, extracting specific details, or converting pdfs/htmls/etc to md/txt. Use when the context is small and the task is straightforward — the cheapest option for simple read-only work. Do NOT try to use to verbatim read files
 mode: all
 model: opencode-go/minimax-m2.7
 
@@ -11,6 +11,7 @@ permission:
   list: allow
   edit:
     "*": ask
+    "*.md": allow
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
@@ -50,7 +51,10 @@ permission:
   todoread: deny
   lsp: deny
   question: deny
-  external_directory: ask
+  external_directory: 
+  "*": ask
+  "/tmp": "allow"
+  "/tmp/*": "allow"
   doom_loop: deny
 ---
 

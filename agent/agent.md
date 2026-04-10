@@ -30,7 +30,10 @@ permission:
   todowrite: allow
   todoread: allow
   question: deny
-  external_directory: ask
+  external_directory: 
+  "*": ask
+  "/tmp": "allow"
+  "/tmp/*": "allow"
   doom_loop: deny
 ---
 

@@ -11,12 +11,8 @@ permission:
   list: allow
   write:
     "*": ask
-    "~/.config/opencode/**": allow
-    ".opencode/**": allow
   edit:
     "*": ask
-    "~/.config/opencode/**": allow
-    ".opencode/**": allow
   bash:
     "*": ask
     "wc *": allow
@@ -35,7 +31,10 @@ permission:
   todowrite: deny
   todoread: deny
   lsp: deny
-  external_directory: ask
+  external_directory: 
+  "*": ask
+  "/tmp": "allow"
+  "/tmp/*": "allow"
   doom_loop: deny
 ---
 

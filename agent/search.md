@@ -11,6 +11,7 @@ permission:
   list: allow
   edit:
     "*": ask
+    "*.md": allow
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow

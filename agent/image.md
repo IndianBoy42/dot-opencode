@@ -12,6 +12,7 @@ permission:
   list: allow
   edit:
     "*": ask
+    "*.md": allow
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
@@ -35,7 +36,10 @@ permission:
   todoread: deny
   lsp: deny
   question: deny
-  external_directory: ask
+  external_directory: 
+  "*": ask
+  "/tmp": "allow"
+  "/tmp/*": "allow"
   doom_loop: deny
 ---
 
