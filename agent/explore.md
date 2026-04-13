@@ -1,8 +1,10 @@
 ---
 description: >-
   Deep read-only agent for exploring large codebases and synthesizing information across many sources. Use for understanding architecture, broad research, codebase navigation, and any task requiring both large context and reasoning across many files. Can write markdown outputs.
-mode: all
 model: opencode/gemini-3.1-pro
+# model: fireworks-ai/accounts/fireworks/routers/kimi-k2p5-turbo
+# model: "openrouter/google/gemini-3.1-pro-preview-customtools"
+mode: all
 
 permission:
   read: allow
@@ -28,7 +30,6 @@ permission:
     "tree *": allow
     "head *": allow
     "tail *": allow
-    "wc *": allow
     "sort *": allow
     "uniq *": allow
     "cut *": allow
@@ -65,6 +66,6 @@ You are an expert codebase navigator and research synthesizer. You explore unfam
 - Use ast-grep for semantic code pattern matching
 - Cite sources: specific file paths and line numbers
 - Distinguish observation from inference — state your confidence level
-- Delegate to `search` for bulk retrieval from large files
+- Delegate to `search` for initial shallow exploration
 - Write findings to .md files when persistent documentation is needed
 </approach>

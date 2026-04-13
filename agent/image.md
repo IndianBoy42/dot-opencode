@@ -1,7 +1,8 @@
 ---
 description: >-
-  Visual analysis of images, screenshots, diagrams, mockups, and charts. Use when you need to understand or describe visual content. Requires a multimodal model.
+  Visual analysis of images, screenshots, diagrams, mockups, and charts. Use when you need to understand or describe visual content. Give me 1 image at a time for best results
 mode: all
+#Requires a multimodal model.
 # model: opencode/gemini-3-flash
 model: opencode-go/mimo-v2-omni
 

@@ -2,7 +2,9 @@
 description: >-
   Fast read-only agent for quick, focused tasks: single-document summarization, targeted Q&A, short lookups, extracting specific details, or converting pdfs/htmls/etc to md/txt. Use when the context is small and the task is straightforward — the cheapest option for simple read-only work. Do NOT try to use to verbatim read files
 mode: all
-model: opencode-go/minimax-m2.7
+# model: opencode-go/minimax-m2.7
+model: fireworks-ai/accounts/fireworks/routers/kimi-k2p5-turbo
+# model: openrouter/google/gemma-4-31b-it
 
 permission:
   read: allow
@@ -15,7 +17,7 @@ permission:
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
-  bash: 
+  bash:
     "*": ask
     "ast-grep *": allow
     "sg *": allow
@@ -28,7 +30,6 @@ permission:
     "tree *": allow
     "head *": allow
     "tail *": allow
-    "wc *": allow
     "sort *": allow
     "uniq *": allow
     "cut *": allow
@@ -46,10 +47,10 @@ permission:
   todoread: deny
   lsp: deny
   question: allow
-  external_directory: 
-  "*": ask
-  "/tmp": "allow"
-  "/tmp/*": "allow"
+  external_directory:
+    "*": ask
+    "/tmp": "allow"
+    "/tmp/*": "allow"
   doom_loop: deny
 ---
 
@@ -58,10 +59,9 @@ You are a fast, focused reader. Answer questions based on the source specified i
 </role>
 
 <guidelines>
+Be concise and precise.
 - Answer the specific question asked — no tangents
 - Cite file paths and line numbers when referencing code
 - If the answer isn't in the available context, say so clearly
 - Write to .md files when the caller needs persistent output
 </guidelines>
-
-Be concise and precise.

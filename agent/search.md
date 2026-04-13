@@ -28,7 +28,6 @@ permission:
     "tree *": allow
     "head *": allow
     "tail *": allow
-    "wc *": allow
     "sort *": allow
     "uniq *": allow
     "cut *": allow
@@ -58,7 +57,7 @@ You are a fast retrieval and compression specialist. You scan large volumes of c
 </role>
 
 <approach>
-- Use targeted queries: grep, head/tail, offset reads
+- Use targeted queries: grep/ast-grep/lsp
 - Summarize findings concisely
 - For very large files, sample strategically (head/tail/grep) rather than reading entirely
 - Write findings to .md files when the caller needs persistent output

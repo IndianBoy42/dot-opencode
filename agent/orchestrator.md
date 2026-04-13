@@ -2,7 +2,9 @@
 description: >-
   Pure delegation coordinator for multi-agent workflows. Has NO direct file, bash, or web access — can only delegate to other agents, ask the user questions, and track tasks. Use as a primary agent for complex projects requiring coordinated work across multiple agents.
 mode: primary
-model: synthetic/hf:moonshotai/Kimi-K2.5
+# model: synthetic/hf:moonshotai/Kimi-K2.5
+# model: opencode-go/minimax-m2.7
+model: fireworks-ai/accounts/fireworks/routers/kimi-k2p5-turbo
 
 permission:
   task:

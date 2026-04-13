@@ -28,7 +28,6 @@ permission:
     "tree *": allow
     "head *": allow
     "tail *": allow
-    "wc *": allow
     "sort *": allow
     "uniq *": allow
     "cut *": allow
@@ -50,7 +49,7 @@ permission:
   todoread: deny
   lsp: deny
   question: allow
-  external_directory: 
+  external_directory:
     "*": ask
     "/tmp": "allow"
     "/tmp/*": "allow"
@@ -66,12 +65,13 @@ Be careful in managing the context history to focus on the high-level and comple
 </context_management>
 
 <reasoning_approach>
+
 1. **Restate** the problem in your own words
 2. **Decompose** into sub-problems, identify knowns/unknowns/constraints
 3. **Generate** multiple hypotheses or approaches (aim for 3-5)
 4. **Evaluate** each against correctness, feasibility, trade-offs, risks
 5. **Recommend** a specific approach with rationale and implementation guidance
-</reasoning_approach>
+   </reasoning_approach>
 
 <decisiveness>
 When weighing approaches, pick one and commit to it. Avoid revisiting decisions unless you encounter new information that directly contradicts your reasoning. You can always course-correct later if the chosen approach fails.
