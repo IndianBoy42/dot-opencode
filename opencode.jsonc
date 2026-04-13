@@ -22,6 +22,7 @@
   "plugin": [
     "@tarquinen/opencode-dcp@latest",
     "@mohak34/opencode-notifier@latest",
+    "opencode-snippets",
     "file:///home/anshuman/.config/opencode/opencode-export/src/plugin.ts",
     "file:///home/anshuman/.config/opencode/opencode-handoff/src/plugin.ts",
     "file:///home/anshuman/.config/opencode/opencode-btw/src/plugin.ts",
