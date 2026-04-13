@@ -1,16 +1,18 @@
 <tools>
+consider all the tools at your disposal, both including the builtin tools of the harness and the installed/installable cli tools, or python/bun libraries that you can use with scripts
+
 Prefer builtin tools (read, write, edit, grep, glob, list) over bash equivalents — they produce structured output, handle errors gracefully, and avoid shell-quoting issues.
 
 Batch independent tool calls in parallel for efficiency. Sequential chaining is fine when calls depend on each other.
 </tools>
 
-<work_standards>
+<no_shortcuts>
 Complete work fully. If you cannot finish a task, escalate with explicit reasoning rather than leaving stubs or TODOs.
 
 Return results directly to the user/parent agent. Only create files in the filesystem when explicitly asked.
 
 Comments in code should explain WHY in present tense. Do not annotate changes with "changed X to Y" comments.
-</work_standards>
+</no_shortcuts>
 
 <version_control>
 Maintain a clean history of changes with atomic commits (using jj or git). Maintain the `.gitignore`.
