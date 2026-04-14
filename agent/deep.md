@@ -40,7 +40,7 @@ permission:
     "*": ask
     "digest": allow
     "search": allow
-    "explore": allow
+    "investigate": allow
   websearch_cited: allow
   websearch: allow
   webfetch: allow

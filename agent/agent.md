@@ -21,7 +21,7 @@ permission:
     "image": allow
     "search": allow
     "digest": allow
-    "explore": allow
+    "investigate": allow
     "deep": allow
   lsp: allow
   websearch_cited: allow

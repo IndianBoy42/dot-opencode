@@ -16,7 +16,7 @@ permission:
     "*": ask
     "digest": allow
     "search": allow
-    "explore": allow
+    "investigate": allow
     "deep": allow
   question: allow
   skill: allow

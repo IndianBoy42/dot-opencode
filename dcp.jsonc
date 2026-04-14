@@ -6,7 +6,7 @@
   "compress": {
     "maxContextLimit": "60%",
     "minContextLimit": "20%",
-    "nudgeForce": "strong",
+    "nudgeForce": "soft",
     // "nudgeFrequency": 10,
     "flatSchema": true,
     "protectUserMessages": true,

@@ -18,7 +18,7 @@ permission:
     "quick": allow
     "agent": allow
     "search": allow
-    "explore": allow
+    "investigate": allow
     "digest": allow
     "expert": allow
     "think": allow
