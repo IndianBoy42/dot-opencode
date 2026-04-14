@@ -3,6 +3,7 @@ description: >-
   Deep reasoning agent for focused, complex problems: architecture decisions, algorithm design, planning, trade-off analysis, and root-cause investigation. Read-only with no execution — produces analysis and recommendations, not code. Use when the problem is hard, not when the context is large.
 mode: all
 model: github-copilot/claude-opus-4.6
+variant: high
 
 permission:
   read: allow
