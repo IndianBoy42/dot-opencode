@@ -11,7 +11,7 @@ permission:
   list: allow
   edit: ask
   bash: ask
-  task: deny
+  task: ask
   websearch_cited: allow
   websearch: allow
   webfetch: allow
@@ -19,13 +19,13 @@ permission:
   skill: allow
   todowrite: allow
   todoread: allow
-  lsp: deny
+  lsp: ask
   question: allow
   external_directory: 
     "*": ask
     "/tmp": "allow"
     "/tmp/*": "allow"
-  doom_loop: deny
+  doom_loop: ask
 ---
 
 <role>

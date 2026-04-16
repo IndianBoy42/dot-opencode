@@ -3,8 +3,8 @@ description: >-
   General-purpose implementation agent for complex tasks requiring judgment. Handles multi-file changes, integrations, debugging, test writing, documentation, and any work needing understanding of broader context. Can spawn `quick` for parallel subtasks and `search`/`image` for information gathering.
 mode: all
 # model: synthetic/hf:moonshotai/Kimi-K2.5
-model: opencode-go/glm-5.1
-# model: synthetic/hf:zai-org/GLM-5
+# model: opencode-go/glm-5.1
+model: synthetic/hf:zai-org/GLM-5
 
 permission:
   read: allow
