@@ -200,7 +200,7 @@ def create_empty_codemap(folder_path: Path, folder_name: str) -> None:
     if not codemap_path.exists():
         content = f"""# {folder_name}/
 
-<!-- Explorer: Fill in this section with architectural understanding -->
+<!-- Fill in this section with architectural understanding -->
 
 ## Responsibility
 

@@ -4,7 +4,8 @@ description: >-
 mode: all
 # model: synthetic/hf:moonshotai/Kimi-K2.5
 # model: opencode-go/glm-5.1
-model: synthetic/hf:zai-org/GLM-5
+# model: synthetic/hf:zai-org/GLM-5.1
+model: synthetic/hf:moonshotai/Kimi-K2.5
 
 permission:
   read: allow

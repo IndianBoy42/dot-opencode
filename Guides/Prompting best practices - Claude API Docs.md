@@ -55,7 +55,7 @@ import anthropic
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-4-6",
+    model="claude-sonnet-4.6",
     max_tokens=1024,
     system="You are a helpful coding assistant specializing in Python.",
     messages=[
@@ -88,7 +88,7 @@ For LLM-powered apps that need to specify model strings:
 
 **Sample prompt for model string**
 
-    When an LLM is needed, please default to Claude Opus 4.6 unless the user requests otherwise. The exact model string for Claude Opus 4.6 is claude-opus-4-6.
+    When an LLM is needed, please default to Claude Opus 4.6 unless the user requests otherwise. The exact model string for Claude Opus 4.6 is claude-sonnet-4.6.
 
 ## Output and formatting
 
@@ -259,7 +259,7 @@ client.messages.create(
 **After (adaptive thinking)**
 \`\`\`python
 client.messages.create(
-    model="claude-opus-4-6",
+    model="claude-sonnet-4.6",
     max_tokens=64000,
     thinking={"type": "adaptive"},
     output_config={"effort": "high"},  # or max, medium, low

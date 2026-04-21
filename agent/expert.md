@@ -2,7 +2,7 @@
 description: >-
   Highest-capability agent for tasks requiring deep reasoning, complex coordination, or novel problem-solving. Use for architectural decisions, multi-system changes, difficult debugging, algorithm design, or any task where cheaper agents have failed or would struggle. Can spawn any other agent.
 mode: all
-model: github-copilot/claude-opus-4.6
+model: github-copilot/claude-sonnet-4.6
 
 permission:
   read: allow

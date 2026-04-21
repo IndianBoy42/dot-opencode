@@ -2,8 +2,9 @@
 description: >-
   Fast read-only agent for scanning and compressing large volumes of content: log files, data dumps, large documents, long outputs. Use for targeted retrieval, pattern matching, and summarization across large corpora where speed matters more than deep analysis. Reuse sessions for subsequent questions for more efficiency.
 mode: all
+model: opencode-go/mimo-v2.5-pro
 # model: opencode-go/minimax-m2.7
-model: fireworks-ai/accounts/fireworks/routers/kimi-k2p5-turbo
+# model: synthetic/hf:moonshotai/Kimi-K2.5
 
 permission:
   read: allow

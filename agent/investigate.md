@@ -1,9 +1,10 @@
 ---
 description: >-
   Deep read-only agent for investigating large codebases/outputs and synthesizing information across many sources. Use for understanding architecture, broad research, codebase navigation, and any task requiring both large context and reasoning across many files. Reuse sessions for subsequent follow up questions for more efficiency.
-model: opencode/gemini-3.1-pro
-# model: fireworks-ai/accounts/fireworks/routers/kimi-k2p5-turbo
+# model: opencode/gemini-3.1-pro
+# model: synthetic/hf:moonshotai/Kimi-K2.5
 # model: "openrouter/google/gemini-3.1-pro-preview-customtools"
+model: synthetic/hf:zai-org/GLM-5.1
 mode: all
 
 permission:

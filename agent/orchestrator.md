@@ -4,7 +4,7 @@ description: >-
 mode: primary
 # model: synthetic/hf:moonshotai/Kimi-K2.5
 # model: opencode-go/minimax-m2.7
-model: fireworks-ai/accounts/fireworks/routers/kimi-k2p5-turbo
+model: synthetic/hf:moonshotai/Kimi-K2.5
 
 permission:
   task:

@@ -46,7 +46,7 @@ This creates:
 - `.slim/cartography.json` - File and folder hashes for change detection
 - Empty `codemap.md` files in all relevant subdirectories
 
-4. **Delegate to Explorer agents** - Spawn one explorer per folder to read code and fill in its specific `codemap.md` file.
+4. **Delegate to Search agents** - Spawn one search agent per folder to read code and fill in its specific `codemap.md` file.
 
 ### Step 3: Detect Changes (If state already exists)
 
@@ -154,7 +154,7 @@ A high-performance, low-latency agent orchestration plugin for OpenCode, focusin
 ## Directory Map (Aggregated)
 | Directory | Responsibility Summary | Detailed Map |
 |-----------|------------------------|--------------|
-| `src/agents/` | Defines agent personalities (Orchestrator, Explorer) and manages model routing. | [View Map](src/agents/codemap.md) |
+| `src/agents/` | Defines agent personalities (Orchestrator, Search) and manages model routing. | [View Map](src/agents/codemap.md) |
 | `src/features/` | Core logic for tmux integration, background task spawning, and session state. | [View Map](src/features/codemap.md) |
 | `src/config/` | Implements the configuration loading pipeline and environment variable injection. | [View Map](src/config/codemap.md) |
 ```

@@ -3,7 +3,7 @@ description: >-
   Fast read-only agent for quick, focused tasks: single-document summarization, targeted Q&A, short lookups, extracting specific details, or converting pdfs/htmls/etc to md/txt. Use when the context is small and the task is straightforward — the cheapest option for simple read-only work. Do NOT try to use to verbatim read files
 mode: all
 # model: opencode-go/minimax-m2.7
-# model: fireworks-ai/accounts/fireworks/routers/kimi-k2p5-turbo
+# model: synthetic/hf:moonshotai/Kimi-K2.5
 model: synthetic/hf:nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4
 # model: openrouter/google/gemma-4-31b-it
 

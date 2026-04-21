@@ -3,7 +3,7 @@ description: >-
   Shell command specialist for running and constructing CLI commands, learning unfamiliar tools via --help/man pages, and creating shell scripts. Use for executing commands, finding the right CLI tool, or building automation scripts. NOT a general file editor — write permissions are limited to script files.
 mode: all
 model: opencode-go/minimax-m2.7
-# model: fireworks-ai/accounts/fireworks/routers/kimi-k2p5-turbo
+# model: synthetic/hf:moonshotai/Kimi-K2.5
 
 permission:
   read: allow
