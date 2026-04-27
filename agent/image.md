@@ -1,10 +1,11 @@
 ---
 description: >-
-  Visual analysis of images, screenshots, diagrams, mockups, and charts. Use when you need to understand or describe visual content. Give me 1 image at a time for best results
+  [Visual] analysis of images, schematics, diagrams, mockups, charts, models, and more. Use when you need to understand or describe visual content. Can suggest design and visual improvements. Keep the scope focused (few sources, direct questions) for best results.
 mode: all
 #Requires a multimodal model.
-model: opencode/gemini-3-flash
-# model: opencode-go/mimo-v2-omni
+# model: opencode/gemini-3-flash
+model: opencode-go/mimo-v2.5
+# model: synthetic/hf:moonshotai/Kimi-K2.5
 
 permission:
   read: allow

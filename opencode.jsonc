@@ -15,12 +15,18 @@
   "agent": {
     "plan": {
       "model": "github-copilot/claude-sonnet-4.6",
+      // "mode": "all",
+    },
+    "build": {
+      // "model": "synthetic/hf:zai-org/GLM-5.1",
+      "model": "opencode-go/mimo-v2.5-pro",
+      // "model": "opencode-go/kimi-k2.6",
       "mode": "all",
     },
     "explore": {
       "mode": "primary",
-      "description": "Deep read-only agent for exploring large codebases and synthesizing information across many sources. Use for understanding architecture, broad research, codebase navigation, and any task requiring both large context and reasoning across many files. Can write markdown outputs.",
-      "model": "opencode/gemini-3.1-pro",
+      // "description": "Deep read-only agent for exploring large codebases and synthesizing information across many sources. Use for understanding architecture, broad research, codebase navigation, and any task requiring both large context and reasoning across many files. Can write markdown outputs.",
+      // "model": "opencode/gemini-3.1-pro",
     },
   },
   "plugin": [
@@ -31,6 +37,8 @@
     "file:///home/anshuman/.config/opencode/opencode-handoff/src/plugin.ts",
     "file:///home/anshuman/.config/opencode/opencode-btw/src/plugin.ts",
     "opencode-websearch-cited@1.2.0",
+    "@fredizzimo/opencode-synthetic-plexus",
+    "opencode-session-recall",
   ],
   "provider": {
     "openrouter": {
@@ -54,6 +62,9 @@
     "read": {
       "**/.env": "deny",
       ".env": "deny",
+    },
+    "task": {
+      "explore": "deny",
     },
   },
   "autoshare": false,

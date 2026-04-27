@@ -26,6 +26,7 @@ permission:
     "/tmp": "allow"
     "/tmp/*": "allow"
   doom_loop: ask
+  handoff: deny
 ---
 
 <role>

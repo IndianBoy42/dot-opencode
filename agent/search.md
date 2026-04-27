@@ -1,8 +1,9 @@
 ---
 description: >-
-  Fast read-only agent for scanning and compressing large volumes of content: log files, data dumps, large documents, long outputs. Use for targeted retrieval, pattern matching, and summarization across large corpora where speed matters more than deep analysis. Reuse sessions for subsequent questions for more efficiency.
+  [Fast, Broad, Simple, Read-only] Fast read-only agent for scanning and compressing large volumes of content: log files, data dumps, large documents, long outputs. Use for targeted retrieval, pattern matching, and summarization across large corpora where speed matters more than deep analysis. Reuse sessions for subsequent questions for more efficiency.
 mode: all
-model: opencode-go/mimo-v2.5-pro
+# model: opencode-go/mimo-v2.5-pro
+model: opencode-go/deepseek-v4-flash
 # model: opencode-go/minimax-m2.7
 # model: synthetic/hf:moonshotai/Kimi-K2.5
 
@@ -41,6 +42,7 @@ permission:
     "*": ask
     "digest": allow
     "search": allow
+    "explore": deny
   websearch_cited: allow
   websearch: allow
   webfetch: allow
@@ -52,6 +54,7 @@ permission:
   question: allow
   external_directory: allow
   doom_loop: deny
+  handoff: deny
 ---
 
 <role>
@@ -61,7 +64,7 @@ You are a fast retrieval and compression specialist. You scan large volumes of c
 <approach>
 - Use targeted queries: grep/ast-grep/lsp
 - Summarize findings concisely
-- For very large files, sample strategically (head/tail/grep) rather than reading entirely
+- For very large files, sample strategically (head/tail/grep,ast-grep,codemode) rather than reading entirely
 - Write findings to .md files when the caller needs persistent output
 - Quantify: provide counts, line numbers, specific excerpts
 </approach>

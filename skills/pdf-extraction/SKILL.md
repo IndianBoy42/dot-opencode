@@ -21,6 +21,27 @@ For domain-specific extraction, combine with:
 - **datasheet-extraction** — electronics/component datasheets
 - **paper-extraction** — academic/scientific papers
 
+## Image & Figure Extraction (Do This First)
+
+**Whenever the PDF contains images, diagrams, charts, or figures, extract them to PNGs before any OCR or analysis.** Saving the raw PNGs gives you a ground-truth reference to review and correct extraction results.
+
+```bash
+# Extracts all figures to <pdf_stem>_figures/ subdirectory
+uv run ~/.config/opencode/skills/pdf-extraction/scripts/extract_figures.py input.pdf
+
+# Or specify an explicit output directory
+uv run ~/.config/opencode/skills/pdf-extraction/scripts/extract_figures.py input.pdf my_figures/
+```
+
+Output naming: `page{N:04d}_img{M:03d}.png` for raster images, `page{N:04d}_fig{M:03d}.png` for vector/drawing regions.
+
+**Why first?**
+- OCR and extraction results can silently degrade or miss content; the PNG is the unambiguous source of truth
+- Reviewing the PNGs lets you catch mis-detected regions, missed figures, or corrupt images before investing in downstream processing
+- Figures directory doubles as a structured asset cache for any future re-extraction
+
+After extraction, use the saved PNGs directly as input to OCR (pass them to Mistral OCR, pytesseract, or an LLM vision call) rather than re-extracting from the PDF.
+
 ## Tool Selection
 
 | Scenario | Tool | Why |
@@ -30,18 +51,24 @@ For domain-specific extraction, combine with:
 | **Scanned PDFs (API)** | Mistral OCR | Best accuracy on scans, complex layouts |
 | **Scanned PDFs (local)** | `pytesseract` + `pdf2image` | Free, offline, requires system deps |
 | **RAG / chunking** | `pymupdf4llm` with `page_chunks=True` | Returns chunks with metadata |
+| **Figure/image extraction** | `extract_figures.py` | Always run first when figures are present |
 
 ### Decision Flow
 
-1. Is it scanned / image-based? → OCR path (Mistral OCR or pytesseract)
-2. Need tables? → pdfplumber
-3. Need speed or markdown? → pymupdf4llm
+1. Does the PDF contain figures, diagrams, or images? → **Extract figures first** (`extract_figures.py`)
+2. Is it scanned / image-based? → OCR path (Mistral OCR or pytesseract) — feed saved PNGs as input
+3. Need tables? → pdfplumber
+4. Need speed or markdown? → pymupdf4llm
 
 ## Scripts
 
 All scripts are standalone, uv-runnable with inline dependencies (PEP 723). No pre-install needed.
 
 ```bash
+# 1. Extract figures/images to PNGs first (always do this when figures are present)
+uv run scripts/extract_figures.py input.pdf               # → input_figures/
+uv run scripts/extract_figures.py input.pdf my_figures/   # explicit output dir
+
 # Fast markdown extraction (best default)
 uv run scripts/extract_pymupdf.py input.pdf output.md
 
@@ -56,7 +83,7 @@ uv run scripts/extract_with_ocr.py input.pdf output.txt
 ```
 
 Scripts are in `scripts/` relative to this skill. Use absolute paths:
-`uv run ~/.config/opencode/skills/pdf-extraction/scripts/extract_pymupdf.py input.pdf`
+`uv run ~/.config/opencode/skills/pdf-extraction/scripts/extract_figures.py input.pdf`
 
 ## Inline Extraction Patterns
 

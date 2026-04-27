@@ -1,3 +1,4 @@
 - add mcporter (replace mcp and all that)
-- overhaul the agents: https://github.com/alvinunreal/oh-my-opencode-slim
-- kimi vs mimo vs qwen3.6 vs gemma?
+- kimi = best visual/design agent? maybe advanced form of `image` agent
+- TODO: import the omo-slim model council for full review
+https://github.com/mcowger/plexus/blob/main/docs/INSTALLATION.md

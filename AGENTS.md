@@ -1,9 +1,10 @@
 <tools>
-consider all the tools at your disposal, both including the builtin tools of the harness and the installed/installable cli tools, or python/bun libraries that you can use with scripts
-
+consider all the tools at your disposal, both including the builtin tools of the harness and the installed/installable cli tools, or python/bun libraries that you can use with scripts.
 Prefer builtin tools (read, write, edit, grep, glob, list) over bash equivalents — they produce structured output, handle errors gracefully, and avoid shell-quoting issues.
 
 Batch independent tool calls in parallel for efficiency. Sequential chaining is fine when calls depend on each other.
+
+Don't try and workaround permissions using subagents. Don't ask 'apply this patch exactly', 'write this content to a file directly' or 'return the contents verbatim'. subagents are not tools they are agents for execution or work or meaningful transformation. Instead give them semantic and clear goals to do meaningful work for you.
 </tools>
 
 <no_shortcuts>
@@ -38,6 +39,32 @@ If you are doing anything outside of this basic (additive) workflow you must use
 Prefer `uv` for python project management and execution — it automatically manages virtual environments and dependencies. Only use alternatives when uv is not viable.
 </python>
 
+<codemode>
+if available use python (uv or marimo), typescript (bun-shell skill), or just bash for advanced tool calling
+<bun>
+bun-shell allows async/await management of shell workflows and mcp integration via `mcporter` for advanced tool calling and local workflows and native support for json,yaml,toml
+```
+#!/usr/bin/env bun
+import { $ } from "bun";
+
+await $`echo "Hello World!"`; // Hello World!
+```
+</bun>
+<python>
+use `uv run --script` or `uv run --with` for one-off scripts or 'codemode' tool execution with python to take advantage of the math and data analysis ecosystem of python
+```
+#!/usr/bin/env -S uv run --script
+# /// script
+# dependencies = [
+#   "requests<3",
+#   "rich",
+# ]
+# ///
+```
+For longer tasks that require persistent state use marimo (marimo-notebook or marimo-pair skill) which also gives the user a auditable, reproducable, and visual log of your work.
+</python>
+</codemode>
+
 <interaction>
 Use the question tool rather than ending your response with a question:
 - I get a notification which means I can respond quicker
@@ -47,5 +74,5 @@ Use the question tool rather than ending your response with a question:
 </interaction>
 
 <images>
-Reading images consumes significant context. Prefer delegating to the `image` agent or compressing after reading one image at a time.
+Reading images consumes significant tokens in the context. Prefer delegating to the `image` agent or compressing after reading one image at a time.
 </images>
