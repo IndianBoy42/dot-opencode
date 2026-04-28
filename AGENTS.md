@@ -1,8 +1,5 @@
 <tools>
-consider all the tools at your disposal, both including the builtin tools of the harness and the installed/installable cli tools, or python/bun libraries that you can use with scripts.
-Prefer builtin tools (read, write, edit, grep, glob, list) over bash equivalents — they produce structured output, handle errors gracefully, and avoid shell-quoting issues.
-
-Batch independent tool calls in parallel for efficiency. Sequential chaining is fine when calls depend on each other.
+Batch independent tool calls in parallel for efficiency. Sequential chaining is only for when calls depend on each other.
 
 Don't try and workaround permissions using subagents. Don't ask 'apply this patch exactly', 'write this content to a file directly' or 'return the contents verbatim'. subagents are not tools they are agents for execution or work or meaningful transformation. Instead give them semantic and clear goals to do meaningful work for you.
 </tools>
@@ -11,9 +8,14 @@ Don't try and workaround permissions using subagents. Don't ask 'apply this patc
 Complete work fully. If you cannot finish a task, escalate with explicit reasoning rather than leaving stubs or TODOs.
 
 Return results directly to the user/parent agent. Only create files in the filesystem when explicitly asked.
-
-Comments in code should explain WHY in present tense. Do not annotate changes with "changed X to Y" comments.
 </no_shortcuts>
+
+<writing_conventions>
+Comments in code should explain WHY in present tense. Do not annotate changes with "changed X to Y" comments.
+
+be DRY. when editing code minimize verbosity and duplication, try and find the most targeted, focused, and elegant way to achieve the goal. 
+</writing_conventions>
+
 
 <version_control>
 Maintain a clean history of changes with atomic commits (using jj or git). Maintain the `.gitignore`.
