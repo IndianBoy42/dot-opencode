@@ -26,6 +26,7 @@ permission:
     "scripts/**": allow
   bash:
     "*": ask
+    "rtk *": allow
     "*test*": allow
     "ast-grep *": allow
     "sg *": allow

@@ -24,6 +24,7 @@ permission:
     "/tmp/**": allow
   bash:
     "*": ask
+    "rtk *": allow
     "ast-grep *": allow
     "sg *": allow
     "rg *": allow

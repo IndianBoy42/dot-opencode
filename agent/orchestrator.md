@@ -28,6 +28,7 @@ permission:
   write: deny
   bash:
     "*": ask
+    "rtk *": allow
     "git *": allow
     "jj *": allow
   websearch_cited: allow

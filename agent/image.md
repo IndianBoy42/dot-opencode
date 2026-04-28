@@ -20,6 +20,7 @@ permission:
     "/tmp/**": allow
   bash:
     "*": ask
+    "rtk *": allow
     "file *": allow
     "identify *": allow
     "exiftool *": allow
