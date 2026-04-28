@@ -18,8 +18,8 @@
       // "mode": "all",
     },
     "build": {
-      // "model": "synthetic/hf:zai-org/GLM-5.1",
-      "model": "opencode-go/mimo-v2.5-pro",
+      "model": "synthetic/hf:zai-org/GLM-5.1",
+      // "model": "opencode-go/mimo-v2.5-pro",
       // "model": "opencode-go/kimi-k2.6",
       "mode": "all",
     },

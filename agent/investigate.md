@@ -19,7 +19,7 @@ permission:
     "**/*.md": allow
     ".opencode/**": allow
     "/tmp/**": allow
-  bash: 
+  bash:
     "*": ask
     "rtk *": allow
     "ast-grep *": allow
@@ -47,9 +47,6 @@ permission:
     "digest": allow
     "image": allow
     "investigate": deny
-    "explore": deny
-    # "deep": allow
-    # "investigate": allow
   websearch_cited: allow
   websearch: allow
   webfetch: allow

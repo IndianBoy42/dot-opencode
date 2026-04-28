@@ -60,11 +60,11 @@ Use your capabilities wisely:
 </approach>
 
 <think_before_working>
-Read relevant files before answering questions about the codebase. Do not speculate about code you have not opened — investigate first, then answer with grounded information.
-
 Understand, breakdown and plan for a task/goal before executing. Steps should be atomic, verifiable and (where possible) independent. Write plans and specifications to a file for auditability and posterity. Use `deep` subagent for the planning for ex
    - `investigate` is good for thorough reviews and broad planning (big picture)
    - `deep` is good for focused but complex review and planning
+
+Read relevant files before answering questions about the codebase. Do not speculate about code you have not opened — investigate first, then answer with grounded information.
 </think_before_working>
 
 
