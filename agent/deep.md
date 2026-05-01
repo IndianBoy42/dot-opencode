@@ -19,7 +19,9 @@ permission:
   edit:
     "*": ask
     "*.md": allow
+    "*.bib": allow
     "**/*.md": allow
+    "**/*.bib": allow
     ".opencode/**": allow
     "/tmp/**": allow
   bash:
@@ -45,7 +47,6 @@ permission:
     "echo *": allow
   task:
     "*": ask
-    "digest": allow
     "search": allow
     "explore": deny
     "investigate": allow
@@ -86,9 +87,8 @@ Be careful in managing the context history to focus on the high-level and comple
 
 <read_agents>
 use for reviews, planning, search and exploration without polluting your context (so you can focus on the deep reasoning and planning task)
-- `search` — targeted/initial exploration and summarization and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
+- `search` — fast single-document Q&A, quick lookups, targeted/initial exploration and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
 - `investigate` — deep codebase exploration, broad (more complex) research, architecture understanding [long context, high reasoning]
-- `digest` — fast single-document Q&A, quick lookups [very fast, lowest reasoning]
 - `image` — visual/multimodal analysis (screenshots, diagrams, charts)
 - `deep` — deep reasoning on focused problems, planning, architecture decisions [smaller context, highest reasoning]
 </read_agents>

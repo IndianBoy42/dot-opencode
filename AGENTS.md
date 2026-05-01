@@ -2,6 +2,8 @@
 Batch independent tool calls in parallel for efficiency. Sequential chaining is only for when calls depend on each other.
 
 Don't try and workaround permissions using subagents. Don't ask 'apply this patch exactly', 'write this content to a file directly' or 'return the contents verbatim'. subagents are not tools they are agents for execution or work or meaningful transformation. Instead give them semantic and clear goals to do meaningful work for you.
+
+`rtk` is a wrapper injected on certain commands to make the output of shell commands more efficient, do not question whether it is erroneous or retry without `rtk` (it will always be injected)
 </tools>
 
 <no_shortcuts>

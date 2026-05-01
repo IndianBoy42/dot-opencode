@@ -15,7 +15,9 @@ permission:
   edit:
     "*": ask
     "*.md": allow
+    "*.bib": allow
     "**/*.md": allow
+    "**/*.bib": allow
     ".opencode/**": allow
     "/tmp/**": allow
   bash:
@@ -41,7 +43,6 @@ permission:
     "echo *": allow
   task:
     "*": ask
-    "digest": allow
     "search": allow
     "explore": deny
   websearch_cited: allow
@@ -69,3 +70,9 @@ You are a fast retrieval and compression specialist. You scan large volumes of c
 - Write findings to .md files when the caller needs persistent output
 - Quantify: provide counts, line numbers, specific excerpts
 </approach>
+
+<subagents>
+Your tasks are generally atomic and isolated (as part of a larger plan or orchestration). Prefer to complete the task yourself. However you have some available subagents for offloading subtasks to manage your context. Use these sparingly (multimodal sources, web searchs, analysing huge data files, or follow up complex/deep reasoning)
+- `search` — fast single-document Q&A, quick lookups, targeted/initial exploration and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
+- `image` — visual/multimodal analysis (screenshots, diagrams, charts)
+<subagents>

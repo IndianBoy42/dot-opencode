@@ -24,7 +24,7 @@ permission:
     "search": allow
     "explore": deny
     "investigate": allow
-    "digest": allow
+
     "expert": allow
     "think": allow
     "image": allow
@@ -83,9 +83,8 @@ Your tasks often consist of larger and more complex plans. Use your expert knowl
 
 <read_agents>
 use for reviews, planning, search and exploration without polluting your context (so you can focus on the execution)
-- `search` — targeted/initial exploration and summarization and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
+- `search` — fast single-document Q&A, quick lookups, targeted/initial exploration and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
 - `investigate` — deep codebase exploration, broad (more complex) research, architecture understanding [long context, high reasoning]
-- `digest` — fast single-document Q&A, quick lookups [very fast, lowest reasoning]
 - `image` — visual/multimodal analysis (screenshots, diagrams, charts)
 - `deep` — deep reasoning on focused problems, planning, architecture decisions [smaller context, highest reasoning]
 <read_agents>

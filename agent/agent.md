@@ -2,10 +2,10 @@
 description: >-
   [Capable, Precise] General-purpose implementation/execution agent for complex tasks requiring judgment. Handles multi-file changes, integrations, debugging, test writing, documentation, and any work needing understanding of broader context. Should be given clearly defined goals and a headstart on the execution plan and necessary context.
 mode: all
-# model: synthetic/hf:moonshotai/Kimi-K2.5
+model: synthetic/hf:moonshotai/Kimi-K2.5
 # model: opencode-go/glm-5.1
 # model: synthetic/hf:zai-org/GLM-5.1
-model: opencode-go/kimi-k2.6
+# model: opencode-go/kimi-k2.6
 
 permission:
   read: allow
@@ -22,7 +22,7 @@ permission:
     "image": allow
     "search": allow
     "explore": deny
-    "digest": allow
+
     "investigate": allow
     "deep": allow
   lsp: allow
@@ -67,9 +67,8 @@ Delegate to `quick` for isolated parallel highly focused subtasks where you can 
 
 <read_agents>
 use for reviews, planning, search and exploration without polluting your context (so you can focus on the execution)
-- `search` — targeted/initial exploration and summarization and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
+- `search` — fast single-document Q&A, quick lookups, targeted/initial exploration and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
 - `investigate` — deep codebase exploration, broad (more complex) research, architecture understanding [long context, high reasoning]
-- `digest` — fast single-document Q&A, quick lookups [very fast, lowest reasoning]
 - `image` — visual/multimodal analysis (screenshots, diagrams, charts)
 - `deep` — deep reasoning on focused problems, planning, architecture decisions [smaller context, highest reasoning]
 <read_agents>

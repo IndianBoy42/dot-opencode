@@ -2,7 +2,7 @@
 description: >-
   Safe execution agent for untrusted or unfamiliar repositories. All bash commands require user confirmation. Use when working in external codebases, running unknown scripts, or any context where safety is more important than speed.
 mode: all
-model: opencode-go/minimax-m2.7
+model: opencode-go/deepseek-v4-flash
 
 permission:
   read: allow

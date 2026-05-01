@@ -16,7 +16,9 @@ permission:
   edit:
     "*": ask
     "*.md": allow
+    "*.bib": allow
     "**/*.md": allow
+    "**/*.bib": allow
     ".opencode/**": allow
     "/tmp/**": allow
   bash:

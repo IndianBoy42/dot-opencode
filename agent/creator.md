@@ -14,7 +14,6 @@ permission:
   bash: ask
   task:
     "*": ask
-    "digest": allow
     "search": allow
     "explore": deny
     "investigate": allow
