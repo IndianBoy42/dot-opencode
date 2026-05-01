@@ -39,12 +39,13 @@
     "opencode-websearch-cited@1.2.0",
     "@fredizzimo/opencode-synthetic-plexus",
     "opencode-session-recall",
+    "file:///home/anshuman/.config/opencode/opencode-interrupt-session/src/plugin.ts",
   ],
   "provider": {
     "openrouter": {
       "options": {
         "websearch_cited": {
-          "model": "openrouter/google/gemma-4-31b-it",
+          "model": "deepseek/deepseek-v4-flash",
           // "model": "xiaomi/mimo-v2-flash"
         },
       },

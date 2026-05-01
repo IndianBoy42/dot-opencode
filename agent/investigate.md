@@ -1,6 +1,6 @@
 ---
 description: >-
-  [Broad, Complex, Read-only] read-only agent for complex investigations/understanding large codebases/outputs and synthesizing information across many sources. Use for understanding architecture, broad research, codebase navigation, and any task requiring both large context and reasoning across many or large files. Reuse sessions for subsequent follow up questions for more efficiency.
+  [Broad, Complex, Read-only] read-only agent for complex investigations and synthesizing information across many sources. Use for understanding architecture, complex research, and any task requiring both large context and reasoning across many or large files. Reuse sessions for subsequent follow up questions for more efficiency.
 # model: opencode/gemini-3.1-pro
 # model: synthetic/hf:moonshotai/Kimi-K2.5
 # model: "openrouter/google/gemini-3.1-pro-preview-customtools"
@@ -46,7 +46,6 @@ permission:
     "*": ask
     "search": allow
     "explore": deny
-
     "image": allow
     "investigate": deny
   websearch_cited: allow
@@ -77,7 +76,7 @@ You are an expert reviewer and investigator for producing structured understandi
 </approach>
 
 <read_agents>
-use for reviews, planning, search and exploration without polluting your context (so you can focus on the task reasoning, synthesis or review)
-- `search` — fast single-document Q&A, quick lookups, targeted/initial exploration and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
+use for simple reviews, planning, search and exploration subtasks without polluting your context (so you can focus on the task reasoning, synthesis or review)
+- `search` — fast single-document Q&A, quick lookups, targeted/initial exploration, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
 - `image` — visual/multimodal analysis (screenshots, diagrams, charts)
 <read_agents>
