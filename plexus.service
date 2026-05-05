@@ -1,0 +1,14 @@
+[Unit]
+Description=Plexus
+After=network.target
+
+[Service]
+Type=simple
+# Environment=ADMIN_KEY=put-some-key-here
+Environment=DATABASE_URL=sqlite://%h/.local/share/plexus/plexus.db
+ExecStart=%h/.local/bin/plexus
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
