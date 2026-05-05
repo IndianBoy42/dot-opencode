@@ -17,6 +17,14 @@
     "plan": {
       "model": "github-copilot/claude-sonnet-4.6",
       // "mode": "all",
+      "permission": {
+        "*": "ask",
+        "search": "allow",
+        "image": "allow",
+        "explore": "deny",
+        "general": "deny",
+        "investigate": "allow",
+      },
     },
     "build": {
       "model": "synthetic/hf:zai-org/GLM-5.1",
@@ -69,6 +77,7 @@
     "task": {
       "explore": "deny",
     },
+    "question": "allow",
   },
   "autoshare": false,
   "autoupdate": false,

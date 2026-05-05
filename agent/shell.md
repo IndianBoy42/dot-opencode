@@ -31,6 +31,7 @@ permission:
     "*test*": allow
     "ast-grep *": allow
     "sg *": allow
+    "tvly *": allow
     "rg *": allow
     "fd *": allow
     "ls *": allow

@@ -30,6 +30,7 @@ permission:
     "uv *": allow
     "ast-grep *": allow
     "sg *": allow
+    "tvly *": allow
     "rg *": allow
     "fd *": allow
     "ls *": allow
@@ -52,6 +53,7 @@ permission:
     "explore": deny
     "general": deny
     "investigate": allow
+    "deep": allow
     "image": allow
   websearch_cited: allow
   websearch: allow

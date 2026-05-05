@@ -35,8 +35,6 @@ Once you know marimo is available, use whatever CLI runner the project uses:
 ```sh
 # uv-managed project
 uv run marimo edit notebook.py --no-token
-# pixi-managed project
-pixi run marimo edit notebook.py --no-token
 ```
 
 Skip `--sandbox` here — the project already manages dependencies.
@@ -53,9 +51,6 @@ metadata — so the notebook stays self-contained and reproducible.
 ```sh
 # With uv available (preferred)
 uvx marimo@latest edit notebook.py --no-token --sandbox
-
-# With marimo installed globally
-marimo edit notebook.py --no-token --sandbox
 ```
 
 ## Global marimo install

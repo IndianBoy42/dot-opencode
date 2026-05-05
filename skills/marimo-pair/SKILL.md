@@ -105,7 +105,7 @@ do not mean the server died — check the output or run discover first.
 
 If no servers are found, read the user's intent — if they want a notebook,
 start one. **Always start marimo as a background task** (using
-`run_in_background` on the Bash tool) so the server automatically gets cleaned
+`run_in_background` on the Bash tool, or 'nohup') so the server automatically gets cleaned
 up when the session ends and doesn't block the conversation. See
 [finding-marimo.md](reference/finding-marimo.md).
 
