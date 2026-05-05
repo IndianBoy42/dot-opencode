@@ -46,6 +46,7 @@ permission:
     "*": ask
     "search": allow
     "explore": deny
+    "general": deny
     "image": allow
     "investigate": deny
   websearch_cited: allow

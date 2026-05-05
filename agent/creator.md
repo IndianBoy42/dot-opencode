@@ -16,6 +16,7 @@ permission:
     "*": ask
     "search": allow
     "explore": deny
+    "general": deny
     "investigate": allow
     "deep": allow
   question: allow

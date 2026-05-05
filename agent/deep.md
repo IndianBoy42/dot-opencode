@@ -27,6 +27,7 @@ permission:
   bash:
     "*": ask
     "rtk *": allow
+    "uv *": allow
     "ast-grep *": allow
     "sg *": allow
     "rg *": allow
@@ -48,7 +49,9 @@ permission:
   task:
     "*": ask
     "search": allow
+    "image": allow
     "explore": deny
+    "general": deny
     "investigate": allow
   websearch_cited: allow
   websearch: allow

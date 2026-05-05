@@ -1,6 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "synthetic/hf:moonshotai/Kimi-K2.5",
+  // "model": "synthetic/hf:moonshotai/Kimi-K2.5",
+  "model": "neuralwatt/zai-org/GLM-5.1-FP8",
   // "model": "synthetic/hf:moonshotai/Kimi-K2.5",
   // "small_model": "opencode/minimax-m2.5-free",
   "small_model": "openrouter/google/gemma-4-31b-it",
@@ -25,8 +26,9 @@
     },
     "explore": {
       "mode": "primary",
-      // "description": "Deep read-only agent for exploring large codebases and synthesizing information across many sources. Use for understanding architecture, broad research, codebase navigation, and any task requiring both large context and reasoning across many files. Can write markdown outputs.",
-      // "model": "opencode/gemini-3.1-pro",
+    },
+    "general": {
+      "mode": "primary",
     },
   },
   "plugin": [

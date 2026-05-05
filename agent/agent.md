@@ -2,9 +2,12 @@
 description: >-
   [Capable, Precise] General-purpose implementation/execution agent for complex tasks requiring judgment. Handles multi-file changes, integrations, debugging, test writing, documentation, and any work needing understanding of broader context. Should be given clearly defined goals and a headstart on the execution plan and necessary context.
 mode: all
-model: synthetic/hf:moonshotai/Kimi-K2.5
+# model: synthetic/hf:moonshotai/Kimi-K2.5
 # model: opencode-go/glm-5.1
 # model: synthetic/hf:zai-org/GLM-5.1
+model: neuralwatt/zai-org/GLM-5.1-FP8
+# model: neuralwatt/moonshotai/Kimi-K2.6
+# model: neuralwatt/moonshotai/Kimi-K2.5
 # model: opencode-go/kimi-k2.6
 
 permission:
@@ -22,7 +25,7 @@ permission:
     "image": allow
     "search": allow
     "explore": deny
-
+    "general": deny
     "investigate": allow
     "deep": allow
   lsp: allow

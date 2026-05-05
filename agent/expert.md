@@ -4,9 +4,11 @@ description: >-
 mode: all
 # model: github-copilot/claude-sonnet-4.6
 # model: opencode-go/glm-5.1
-model: synthetic/hf:zai-org/GLM-5.1
-# model: opencode-go/mimo-v2.5-pro
-# model: github-copilot/claude-sonnet-4.6
+# model: synthetic/hf:zai-org/GLM-5.1
+# model: neuralwatt/zai-org/GLM-5.1-FP8
+model: opencode-go/mimo-v2.5-pro
+# model: opencode-go/kimi-k2.6
+# model: neuralwatt/moonshotai/Kimi-K2.6
 
 permission:
   read: allow
@@ -23,6 +25,7 @@ permission:
     "agent": allow
     "search": allow
     "explore": deny
+    "general": deny
     "investigate": allow
 
     "expert": allow

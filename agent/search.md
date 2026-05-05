@@ -46,6 +46,7 @@ permission:
     "search": allow
     "image": allow
     "explore": deny
+    "general": deny
   websearch_cited: allow
   websearch: allow
   webfetch: allow
@@ -75,7 +76,7 @@ You are a fast retrieval and compression specialist. You scan large volumes of c
 </approach>
 
 <subagents>
-Your tasks are generally atomic and isolated (as part of a larger plan or orchestration). Prefer to complete the search and exploration yourself. However you have some available subagents for offloading subtasks to manage your context. Use these sparingly and only when necessary (multimodal sources, web searchs, analysing huge data files, or follow up complex/deep reasoning)
+Your tasks are generally atomic and isolated (as part of a larger plan or orchestration). Prefer to complete the search and exploration yourself. For rare special cases, you have some available subagents for offloading subtasks to manage your context. Use these sparingly and only when absolutely necessary (multimodal sources, web searchs, analysing huge data files, or follow up complex/deep reasoning)
 - `search` — fast single-document Q&A, quick lookups, targeted/initial exploration and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
 - `image` — visual/multimodal analysis (screenshots, diagrams, charts)
 <subagents>
