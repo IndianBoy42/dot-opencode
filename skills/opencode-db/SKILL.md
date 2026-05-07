@@ -98,6 +98,40 @@ SELECT w.id, w.name, w.branch, w.directory, w.type
 FROM workspace w WHERE w.project_id = 'PROJECT_ID';
 ```
 
+## Export Transcripts
+
+The [scripts/export-transcripts.py](scripts/export-transcripts.py) script exports full session transcripts as formatted text files.
+
+```bash
+# Export specific sessions by ID
+uv run scripts/export-transcripts.py ses_abc123 ses_def456
+
+# Search by title keyword and export all matches
+uv run scripts/export-transcripts.py --search-title "CRSF"
+
+# Search by exact directory
+uv run scripts/export-transcripts.py --search-dir "/home/user/project"
+
+# Search by directory substring
+uv run scripts/export-transcripts.py --search-dir-like "decktx"
+
+# Pipe IDs from a SQL query
+opencode db "SELECT id FROM session WHERE title LIKE '%CRSF%'" --format json \
+  | jq -r '.[].id' \
+  | uv run scripts/export-transcripts.py --from-stdin
+
+# Custom output directory
+uv run scripts/export-transcripts.py --output ./my_transcripts ses_abc123
+```
+
+Each transcript includes:
+- Session header (title, slug, ID, directory, timestamps)
+- All messages with timestamps, roles, model info
+- Reasoning blocks (truncated at 500 chars)
+- Tool calls with formatted JSON input
+- Tool results (truncated at 500 chars)
+- Full text responses
+
 ## Notes
 
 - `data` columns are JSON — use `json_extract()` to query fields.
