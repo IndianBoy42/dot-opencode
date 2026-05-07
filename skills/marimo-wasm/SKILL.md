@@ -1,5 +1,5 @@
 ---
-name: wasm-compatibility
+name: marimo-wasm
 description: Check if a marimo notebook is compatible with WebAssembly (WASM) and report any issues.
 ---
 

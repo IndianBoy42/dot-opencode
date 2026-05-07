@@ -44,4 +44,4 @@ Key principles:
 - Domain knowledge belongs in **skills**, injected by the caller via prompt
 - System prompts should be lean — describe capabilities and constraints, not workflows
 - Start with least privilege, use `ask` as default for dangerous ops
-- Write clear descriptions that tell delegating agents exactly when/why to use each agent
+- Write clear and specific descriptions that tell delegating agents exactly when/why to use each agent

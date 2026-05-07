@@ -6,7 +6,8 @@ mode: all
 # model: opencode-go/glm-5.1
 # model: synthetic/hf:zai-org/GLM-5.1
 # model: neuralwatt/zai-org/GLM-5.1-FP8
-model: opencode-go/mimo-v2.5-pro
+# model: opencode-go/mimo-v2.5-pro
+model: plexus/mimo-v2.5-pro
 # model: opencode-go/kimi-k2.6
 # model: neuralwatt/moonshotai/Kimi-K2.6
 
@@ -95,7 +96,7 @@ use for reviews, planning, search and exploration without polluting your context
 
 <prompting>
 0. Unless you explicitly reuse a task_id, every subtask delegation is a fresh context
-1. **Inject skills via prompt** — tell subagents which skills to load for specific workflows. Skills are preferred over verbose prompts
-2. **Be clear on expectations** from the subagent (testing, reviewing, results, etc)
+1. **Inject skills** — tell subagents which skills to load for specific workflows. Skills are preferred over verbose prompts to ensure consistency.
+2. **Be clear and specific on expectations** from the subagent (testing, reviewing, results, etc)
 3. **Provide context by mentioning files** you know will be needed (just enough context to get started)
 </prompting>

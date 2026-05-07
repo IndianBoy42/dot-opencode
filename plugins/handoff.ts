@@ -1,0 +1,1 @@
+../opencode-handoff/src/plugin.ts

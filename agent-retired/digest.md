@@ -39,6 +39,8 @@ permission:
     "uniq *": allow
     "cut *": allow
     "cat *": allow
+    "timeout *": allow
+    "which *": allow
     "zcat *": allow
     "zgrep *": allow
     "echo *": allow

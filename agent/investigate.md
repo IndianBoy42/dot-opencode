@@ -1,11 +1,12 @@
 ---
 description: >-
-  [Broad, Complex, Read-only] read-only agent for complex investigations and synthesizing information across many sources. Use for understanding architecture, complex research, and any task requiring both large context and reasoning across many or large files. Reuse sessions for subsequent follow up questions for more efficiency.
+  [Broad, Complex, Read-only] read-only agent for complex investigations and synthesizing information across many sources. Use for complex research, and any task requiring both large context and reasoning across many or large sources. Reserve for difficult problems that @search may not be able to handle. Reuse sessions for subsequent follow up questions for more efficiency.
 # model: opencode/gemini-3.1-pro
 # model: synthetic/hf:moonshotai/Kimi-K2.5
 # model: "openrouter/google/gemini-3.1-pro-preview-customtools"
 # model: synthetic/hf:zai-org/GLM-5.1
-model: opencode-go/mimo-v2.5-pro
+# model: opencode-go/mimo-v2.5-pro
+model: plexus/mimo-v2.5-pro
 mode: all
 
 permission:
@@ -40,6 +41,8 @@ permission:
     "uniq *": allow
     "cut *": allow
     "cat *": allow
+    "timeout *": allow
+    "which *": allow
     "zcat *": allow
     "zgrep *": allow
     "echo *": allow

@@ -25,5 +25,8 @@
     "input_buffer_end": "end",
     "input_select_buffer_home": "shift+home",
     "input_select_buffer_end": "shift+end"
-  }
+  },
+  "plugin": [
+    "@slkiser/opencode-quota"
+  ]
 }

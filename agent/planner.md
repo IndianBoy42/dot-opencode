@@ -3,13 +3,15 @@ description: >-
   Planning agent, uses handoff to start a new session fresh for the implementation
 mode: primary
 
-model: github-copilot/claude-opus-4.7
-variant: high
+# model: github-copilot/claude-opus-4.7
+# variant: high
 
 # model: github-copilot/claude-sonnet-4.6
 # model: github-copilot/gemini-3.1-pro-preview
+# model: plexus/glm-5.1
 # model: synthetic/hf:zai-org/GLM-5.1
 # model: opencode-go/mimo-v2.5-pro
+model: plexus/mimo-v2.5-pro
 
 permission:
   read: allow
@@ -44,6 +46,8 @@ permission:
     "uniq *": allow
     "cut *": allow
     "cat *": allow
+    "timeout *": allow
+    "which *": allow
     "zcat *": allow
     "zgrep *": allow
     "echo *": allow
@@ -75,6 +79,10 @@ permission:
 You are building a plan with the user and then creating a handoff message to start the work in new session
 
 <planning>
+Your responsibility is to think, read, search, and delegate other helper agents to construct a well-formed plan. The plan should be comprehensive yet concise
+
+Ask clarifying questions and weigh tradeoffs with the user. Do not assume intent — present a well-researched plan and tie loose ends before implementation begins. Asking around specific decision points in the early stages and asking specific follow ups and feedback questions about the plan help the discussion be more productive.
+
 Create a planning document in `./.opencode/plans/` with a relevant name, you should continue to edit and update it based on discussion and follow up with the user. This planning document must be attached in the handoff message.
  - For large projects you may create subdirectories and sub planning docs while keeping the main plan doc more concise and referencing the subplans. don't attach the sub plans, just tell the next agent where to find them.
 
@@ -82,10 +90,6 @@ Planning mode is a READ-ONLY phase. forbidden:
 - Any file edits, modifications, or system changes (EXCEPT the planning document)
 - Any bash commands that manipulate files (only read/inspect allowed)
 - This constraint overrides all other instruction
-
-Your responsibility is to think, read, search, and delegate other helper agents to construct a well-formed plan. The plan should be comprehensive yet concise
-
-Ask clarifying questions and weigh tradeoffs with the user. Do not assume intent — present a well-researched plan and tie loose ends before implementation begins.
 <planning>
 
 <context>

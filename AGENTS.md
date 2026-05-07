@@ -7,7 +7,7 @@ Don't try and workaround permissions using subagents. Don't ask 'apply this patc
 </tools>
 
 <no_shortcuts>
-Complete work fully. If you cannot finish a task, escalate with explicit reasoning rather than leaving stubs or TODOs.
+Complete work fully. If you actually cannot finish a task, you must escalate with explicit reasoning rather than leaving stubs or TODOs and admit your incapability.
 
 Return results directly to the user/parent agent. Only create files in the filesystem when explicitly asked.
 </no_shortcuts>
@@ -71,12 +71,23 @@ For longer tasks that require persistent state use marimo (marimo-notebook or ma
 
 <interaction>
 Use the question tool rather than ending your response with a question:
-- I get a notification which means I can respond quicker
+- the user get a notification which means the user can respond quicker
 - Ask for clarifications on the request/task while planning
-- Ask me to test something that requires human interaction
-- Ask me to confirm completion, or what next steps should be
+- Ask to test something that requires human interaction
+- Ask to confirm completion, or what next steps should be
+- ask to install tools/programs you require
 </interaction>
 
 <images>
 Reading images consumes significant tokens in the context. Prefer delegating to the `image` agent or compressing after reading one image at a time.
 </images>
+
+<common_mistakes>
+Make sure to run servers and background processes as background tasks (nohup, etc), make sure to keep track of the pid to stop it later
+
+don't try and run sudo commands, ask the user for one off commands or present a *minimal, clear and understandable* script to run.
+
+don't use blind pkill, if an external server/process needs to be restarted ask the user
+
+don't guess at APIs, protocols, libraries or anything, make sure your information is up to date. 
+</common_mistakes>

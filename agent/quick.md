@@ -3,7 +3,8 @@ description: >-
   [Fast, Broad, Simple] Fast execution of well-defined tasks. Use for isolated, bite-sized work where the caller provides complete context: single-file implementations, repetitive modifications or translations. Efficient execution for tasks with little ambiguity and minimal reasoning required. Do NOT try to use to verbatim apply patches.
 mode: all
 # model: opencode-go/minimax-m2.7
-model: opencode-go/deepseek-v4-flash
+# model: opencode-go/deepseek-v4-flash
+model: plexus/deepseek-v4-flash
 
 permission:
   read: allow

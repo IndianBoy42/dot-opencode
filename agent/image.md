@@ -4,7 +4,8 @@ description: >-
 mode: all
 #Requires a multimodal model.
 # model: opencode/gemini-3-flash
-model: opencode-go/mimo-v2.5
+# model: opencode-go/mimo-v2.5
+model: plexus/mimo-v2.5
 # model: synthetic/hf:moonshotai/Kimi-K2.5
 
 permission:

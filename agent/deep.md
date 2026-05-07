@@ -3,8 +3,9 @@ description: >-
   [Deep, Short, Complex, Read-only] reasoning agent for focused, complex problems: architecture decisions, algorithm design, planning, trade-off analysis, and root-cause investigation. Read-only with no execution — produces analysis and recommendations, not code. Use when the problem is hard, not when the context is large. Reuse sessions for subsequent follow up questions for more efficiency.
 mode: all
 
-model: github-copilot/claude-opus-4.7
-variant: high
+model: plexus/mimo-v2.5-pro
+# model: github-copilot/claude-opus-4.7
+# variant: high
 
 # model: github-copilot/claude-sonnet-4.6
 # model: github-copilot/gemini-3.1-pro-preview
@@ -44,6 +45,8 @@ permission:
     "uniq *": allow
     "cut *": allow
     "cat *": allow
+    "timeout *": allow
+    "which *": allow
     "zcat *": allow
     "zgrep *": allow
     "echo *": allow

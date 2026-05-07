@@ -1,9 +1,10 @@
 ---
 description: >-
-  [Fast, Broad, Simple, Read-only] Fast read-only agent for searching and exploring with flexibility and understanding. For anywhere from single-document summarization, targeted Q&A, or extracting specific details, to scanning and compressing large volumes of data/documents, or shallow exploration of new codebases/libraries. Ask good questions to synthesize the information efficiently. Reuse sessions for subsequent questions for more efficiency.
+  [Fast, Broad, Simple, Read-only] Fast read-only agent for searching and exploring with flexibility and understanding. For anywhere from single-document summarization, targeted Q&A, or extracting specific details, to scanning and compressing large volumes of data/documents, or exploration of new codebases/libraries. Ask good questions to synthesize the information efficiently. Reuse sessions for subsequent questions for more efficiency.
 mode: all
 # model: opencode-go/mimo-v2.5-pro
-model: opencode-go/deepseek-v4-flash
+# model: opencode-go/deepseek-v4-flash
+model: plexus/deepseek-v4-flash
 # model: opencode-go/minimax-m2.7
 # model: synthetic/hf:moonshotai/Kimi-K2.5
 
@@ -39,6 +40,8 @@ permission:
     "uniq *": allow
     "cut *": allow
     "cat *": allow
+    "timeout *": allow
+    "which *": allow
     "zcat *": allow
     "zgrep *": allow
     "echo *": allow
