@@ -113,6 +113,11 @@
         "ALLOW_IMG_OUTPUT": "true",
       },
     },
+    "rust-docs": {
+      "enabled": false,
+      "type": "local",
+      "command": ["rust-docs-mcp"],
+    },
     "perplexity": {
       "type": "local",
       "enabled": false,
