@@ -13,9 +13,14 @@ Return results directly to the user/parent agent. Only create files in the files
 </no_shortcuts>
 
 <writing_conventions>
-Comments in code should explain WHY in present tense. Do not annotate changes with "changed X to Y" comments.
+Comments in internal code should explain WHY (in present tense). Do not annotate changes with "changed X to Y" comments.
 
-be DRY. when editing code minimize verbosity and duplication, try and find the most targeted, focused, and elegant way to achieve the goal. 
+
+Doc comments are necessary for Functions and types meant to be used 'publically' (including internally but in a different file/module), illustrating how they should be used and how they fit in with the rest of the API
+
+Comments can also guide the user in navigating codebases, talk about type systems, function call flow, etc.
+
+be DRY. when editing code minimize duplication, try and find the most targeted, focused, and elegant way to achieve the goal. 
 </writing_conventions>
 
 
@@ -42,6 +47,14 @@ If you are doing anything outside of this basic (additive) workflow you must use
 <python>
 Prefer `uv` for python project management and execution — it automatically manages virtual environments and dependencies. Only use alternatives when uv is not viable.
 </python>
+
+<grounding>
+Never assume what you can instead find out. Self-reasoning and inherent knowledge is limited, you should always ground your work and actions in concrete, specific, and up to date knowledge.
+
+use the websearch tools given to you. explore the systems and documentation available locally. use codemode for experimentation and checking.
+
+don't try to overthink or overplan an implementation task, do the work, use the environment (linters, checkers, build system, tests, etc) as feedback to correct yourself
+</grounding>
 
 <codemode>
 if available use python (uv or marimo), typescript (bun-shell skill), or just bash for advanced tool calling

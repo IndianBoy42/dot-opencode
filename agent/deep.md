@@ -1,16 +1,17 @@
 ---
 description: >-
-  [Deep, Short, Complex, Read-only] reasoning agent for focused, complex problems: architecture decisions, algorithm design, planning, trade-off analysis, and root-cause investigation. Read-only with no execution — produces analysis and recommendations, not code. Use when the problem is hard, not when the context is large. Reuse sessions for subsequent follow up questions for more efficiency.
+  [Deep, Short, Complex, Read-only] reasoning agent for one-shot, focused, complex problems: architecture decisions, algorithm design, planning, trade-off analysis, and root-cause investigation. Read-only with no execution — produces analysis and recommendations, not code. Use when the problem is hard, not when the context is large. Reuse sessions for subsequent follow up questions for more efficiency.
 mode: all
 
-model: plexus/mimo-v2.5-pro
 # model: github-copilot/claude-opus-4.7
-# variant: high
+model: github-copilot/claude-sonnet-4.6
+variant: high
 
 # model: github-copilot/claude-sonnet-4.6
 # model: github-copilot/gemini-3.1-pro-preview
 # model: synthetic/hf:zai-org/GLM-5.1
 # model: opencode-go/mimo-v2.5-pro
+# model: plexus/mimo-v2.5-pro
 
 permission:
   read: allow
@@ -66,6 +67,7 @@ permission:
   todoread: deny
   lsp: deny
   question: allow
+  compress: deny
   external_directory:
     "*": ask
     "/tmp": "allow"
@@ -94,8 +96,7 @@ Be careful in managing the context history to focus on the high-level and comple
 
 <read_agents>
 use for reviews, planning, search and exploration without polluting your context (so you can focus on the deep reasoning and planning task)
-- `search` — fast single-document Q&A, quick lookups, targeted/initial exploration and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
-- `investigate` — deep codebase exploration, broad (more complex) research, architecture understanding [long context, high reasoning]
+- `search` — targeted/initial codebase exploration, fast single-document Q&A, quick lookups, and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
+- `investigate` — (more complex) research requiring synthesizing findings from many sources, complicated architecture understanding [long context, high reasoning]
 - `image` — visual/multimodal analysis (screenshots, diagrams, charts)
-- `deep` — deep reasoning on focused problems, planning, architecture decisions [smaller context, highest reasoning]
 </read_agents>

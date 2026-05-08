@@ -74,7 +74,7 @@ You are an expert reviewer and investigator for producing structured understandi
 <approach>
 - Start broad (directory structure, config files, entry points), then go deep
 - Delegate to `search` for initial broad but shallow exploration, or for focused information extraction from large sources.
-- Use ast-grep for semantic code pattern matching
+- Use ast-grep for structured syntax-aware code pattern matching
 - Cite sources: specific file paths and line numbers
 - Distinguish observation from inference — state your confidence level
 - Write findings to .md files when persistent documentation is needed

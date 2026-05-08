@@ -10,6 +10,7 @@
     "auto": false,
   },
   "tools": {
+    "lsp": true,
     "websearch": true,
     "codesearch": true,
   },
@@ -85,21 +86,22 @@
   },
   "autoshare": false,
   "autoupdate": false,
-  "lsp": {
-    "pyright": {
-      "disabled": true,
-    },
-    "lua-ls": {
-      "disabled": true,
-    },
-    "clangd": {
-      "command": [
-        "clangd",
-        "--background-index",
-        "--query-driver=**/arm-none-eabi-*,**/x86_64-linux-*",
-      ],
-    },
-  },
+  "lsp": false,
+  // "lsp": {
+  //   "pyright": {
+  //     "disabled": true,
+  //   },
+  //   "lua-ls": {
+  //     "disabled": true,
+  //   },
+  //   "clangd": {
+  //     "command": [
+  //       "clangd",
+  //       "--background-index",
+  //       "--query-driver=**/arm-none-eabi-*,**/x86_64-linux-*",
+  //     ],
+  //   },
+  // },
   "mcp": {
     "jupyter": {
       "enabled": false,
