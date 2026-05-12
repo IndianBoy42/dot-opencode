@@ -59,6 +59,37 @@ If marimo is installed globally, check the version — code mode shipped in
 v0.21.1. If the installed version is older, prompt the user to upgrade before
 proceeding.
 
+## Agent / automation use (background server)
+
+When an opencode agent needs to start a marimo server for the `marimo-pair`
+skill, use the bundled lifecycle scripts. They handle backgrounding, pidfile
+tracking, port collision detection, and clean diagnostics:
+
+```sh
+# Start a server in the background (survives the bash call ending)
+start-server.sh --port 10000 --host 0.0.0.0 --notebook analysis.py
+
+# Stop it precisely by port
+stop-server.sh --port 10000
+```
+
+What the start script does:
+- Auto-detects the right marimo invocation (`uv run`, `uvx`, or global)
+- Uses `nohup` + `&` so the process survives the invoking shell exiting
+- Writes a deterministic pidfile (`/tmp/marimo-<PORT>.pid`) for precise cleanup
+- Captures all output to a logfile (`/tmp/marimo-<PORT>.log`)
+- Verifies the process actually bound to the port before reporting success
+- Prevents double-starting on the same port
+
+What the stop script does:
+- Reads the pidfile for the given port
+- Sends SIGTERM and waits up to 5 seconds for graceful exit
+- Falls back to SIGKILL if necessary
+- Removes the pidfile and logfile
+
+Use `--host 0.0.0.0` only when you need remote access (e.g. Tailscale).
+Default host is `127.0.0.1`.
+
 ## Nothing found
 
 If no project marimo, no `uv`/`uvx`, and no global `marimo` on PATH, tell the
