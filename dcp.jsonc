@@ -40,7 +40,7 @@
   },
   // Protect only the freshest tools; older ones can be deduped/purged sooner
   "turnProtection": {
-    "enabled": true,
+    "enabled": false,
     "turns": 2,
   },
   // Faster error cleanup — failed tool calls are noise after 2 turns

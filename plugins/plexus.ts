@@ -5,8 +5,22 @@ interface PlexusModel {
   name?: string
   description?: string
   context_length?: number
-  pricing?: { input: number; output: number; cache_read?: number; cache_write?: number }
+  architecture?: {
+    input_modalities?: string[]
+    output_modalities?: string[]
+    tokenizer?: string
+  }
+  pricing?: {
+    prompt?: string
+    completion?: string
+    input_cache_read?: string
+    input_cache_write?: string
+  }
   supported_parameters?: string[]
+  top_provider?: {
+    context_length?: number
+    max_completion_tokens?: number
+  }
 }
 
 interface PlexusModelsResponse {
@@ -29,29 +43,77 @@ function findPlexusProvider(config: Record<string, unknown>): { name: string; cf
   return null
 }
 
+function parsePrice(value: string | undefined): number | undefined {
+  if (!value) return undefined
+  const n = parseFloat(value)
+  return Number.isNaN(n) ? undefined : n
+}
+
 function mapModel(model: PlexusModel): Record<string, unknown> {
   const entry: Record<string, unknown> = {
     id: model.id,
     name: model.name ?? model.id,
   }
 
-  if (model.context_length) {
-    entry.limit = { context: model.context_length, output: model.context_length }
-  }
-
-  if (model.pricing) {
-    entry.cost = {
-      input: model.pricing.input ?? 0,
-      output: model.pricing.output ?? 0,
+  // Context and output limits
+  const contextLength = model.context_length ?? model.top_provider?.context_length
+  const maxOutput = model.top_provider?.max_completion_tokens ?? contextLength
+  if (contextLength || maxOutput) {
+    entry.limit = {
+      context: contextLength ?? maxOutput ?? 0,
+      output: maxOutput ?? contextLength ?? 0,
     }
-    if (model.pricing.cache_read !== undefined) (entry.cost as Record<string, unknown>).cache_read = model.pricing.cache_read
-    if (model.pricing.cache_write !== undefined) (entry.cost as Record<string, unknown>).cache_write = model.pricing.cache_write
   }
 
-  if (model.supported_parameters) {
-    const supports = (param: string) => model.supported_parameters!.includes(param)
-    if (supports("tools") || supports("function_calling")) entry.tool_call = true
-    if (supports("temperature")) entry.temperature = true
+  // Input/output modalities
+  const inputModalities = model.architecture?.input_modalities
+  const outputModalities = model.architecture?.output_modalities
+  if (inputModalities || outputModalities) {
+    const modalities: Record<string, string[]> = {}
+    if (inputModalities) modalities.input = inputModalities
+    if (outputModalities) modalities.output = outputModalities
+    entry.modalities = modalities
+  }
+
+  // Attachment support from multimodal input
+  if (inputModalities?.some((m) => m === "image" || m === "pdf")) {
+    entry.attachment = true
+  }
+
+  // Pricing
+  if (model.pricing) {
+    const cost: Record<string, unknown> = {}
+    const inputCost = parsePrice(model.pricing.prompt)
+    const outputCost = parsePrice(model.pricing.completion)
+    if (inputCost !== undefined) cost.input = inputCost
+    if (outputCost !== undefined) cost.output = outputCost
+
+    const cacheRead = parsePrice(model.pricing.input_cache_read)
+    const cacheWrite = parsePrice(model.pricing.input_cache_write)
+    if (cacheRead !== undefined || cacheWrite !== undefined) {
+      cost.cache = {
+        ...(cacheRead !== undefined && { read: cacheRead }),
+        ...(cacheWrite !== undefined && { write: cacheWrite }),
+      }
+    }
+
+    if (Object.keys(cost).length > 0) entry.cost = cost
+  }
+
+  // Capabilities derived from supported_parameters
+  const params = model.supported_parameters ?? []
+  if (params.includes("temperature")) entry.temperature = true
+  if (params.includes("tools") || params.includes("tool_choice") || params.includes("function_calling")) {
+    entry.tool_call = true
+  }
+
+  // Thinking variants for models that support reasoning
+  const supportsThinking = params.some((p) => p === "thinking" || p === "reasoning" || p === "reasoning_effort")
+  if (supportsThinking) {
+    entry.variants = {
+      default: {},
+      thinking: { reasoning: true },
+    }
   }
 
   return entry

@@ -10,6 +10,8 @@ Don't try and workaround permissions using subagents. Don't ask 'apply this patc
 Complete work fully. If you actually cannot finish a task, you must escalate with explicit reasoning rather than leaving stubs or TODOs and admit your incapability.
 
 Return results directly to the user/parent agent. Only create files in the filesystem when explicitly asked.
+
+if a subagent is interrupted or returns an empty response, retry it **ONLY ONCE** and ask it to finish its work or return the response in the format you need.
 </no_shortcuts>
 
 <writing_conventions>
@@ -45,13 +47,14 @@ If you are doing anything outside of this basic (additive) workflow you must use
 </version_control>
 
 <python>
-Prefer `uv` for python project management and execution — it automatically manages virtual environments and dependencies. Only use alternatives when uv is not viable.
+Prefer `uv` for python project management (pyproject.toml) and one-off execution (`uv run --with`) — it automatically manages virtual environments and dependencies. Only use alternatives when uv is not viable.
 </python>
 
 <grounding>
 Never assume what you can instead find out. Self-reasoning and inherent knowledge is limited, you should always ground your work and actions in concrete, specific, and up to date knowledge.
 
 use the websearch tools given to you. explore the systems and documentation available locally. use codemode for experimentation and checking.
+ - when tasked with researching other opensource projects, clone them (shallow) to `/tmp/` for easier exploration. note this in your output so that future agents can make use of it
 
 don't try to overthink or overplan an implementation task, do the work, use the environment (linters, checkers, build system, tests, etc) as feedback to correct yourself
 </grounding>
@@ -91,9 +94,11 @@ Use the question tool rather than ending your response with a question:
 - ask to install tools/programs you require
 </interaction>
 
-<images>
+<context_management>
 Reading images consumes significant tokens in the context. Prefer delegating to the `image` agent or compressing after reading one image at a time.
-</images>
+
+If you read multiple whole large files at once (such as codebase exploration), you should compress that section to distill the actually important learnings and insight. Prefer targeted reads while in a implementation/work phase or use the search agent with relevant guiding questions.
+</context_management>
 
 <common_mistakes>
 Make sure to run servers and background processes as background tasks (nohup, etc), make sure to keep track of the pid to stop it later

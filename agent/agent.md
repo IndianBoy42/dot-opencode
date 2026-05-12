@@ -6,7 +6,8 @@ mode: all
 # model: opencode-go/glm-5.1
 # model: synthetic/hf:zai-org/GLM-5.1
 # model: neuralwatt/zai-org/GLM-5.1-FP8
-model: plexus/glm-5.1
+# model: plexus/glm-5.1
+model: plexus/kimi-k2.6
 # model: neuralwatt/moonshotai/Kimi-K2.6
 # model: neuralwatt/moonshotai/Kimi-K2.5
 # model: opencode-go/kimi-k2.6

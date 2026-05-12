@@ -5,7 +5,8 @@ mode: primary
 # model: synthetic/hf:moonshotai/Kimi-K2.5
 # model: opencode-go/minimax-m2.7
 # model: opencode-go/mimo-v2.5-pro
-model: plexus/mimo-v2.5-pro
+# model: plexus/mimo-v2.5-pro
+model: plexus/kimi-k2.6
 # model: synthetic/hf:zai-org/GLM-5.1
 
 permission:

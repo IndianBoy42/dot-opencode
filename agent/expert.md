@@ -2,12 +2,14 @@
 description: >-
   [Intelligent, Complex] Highest-capability agent for tasks requiring deep reasoning, complex coordination, or novel problem-solving. Use for architectural decisions, multi-system changes, difficult debugging, algorithm design, or any task where cheaper agents have failed or would struggle. Can spawn any other agent.
 mode: all
-# model: github-copilot/claude-sonnet-4.6
+model: github-copilot/claude-sonnet-4.6
+variant: high
 # model: opencode-go/glm-5.1
 # model: synthetic/hf:zai-org/GLM-5.1
 # model: neuralwatt/zai-org/GLM-5.1-FP8
 # model: opencode-go/mimo-v2.5-pro
-model: plexus/mimo-v2.5-pro
+# model: plexus/mimo-v2.5-pro
+# model: plexus/kimi-k2.6
 # model: opencode-go/kimi-k2.6
 # model: neuralwatt/moonshotai/Kimi-K2.6
 
@@ -28,7 +30,6 @@ permission:
     "explore": deny
     "general": deny
     "investigate": allow
-
     "expert": allow
     "think": allow
     "image": allow

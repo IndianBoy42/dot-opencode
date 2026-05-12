@@ -7,6 +7,7 @@ description: >-
 # model: synthetic/hf:zai-org/GLM-5.1
 # model: opencode-go/mimo-v2.5-pro
 model: plexus/mimo-v2.5-pro
+# model: plexus/kimi-k2.6
 mode: all
 
 permission:
@@ -74,6 +75,7 @@ You are an expert reviewer and investigator for producing structured understandi
 <approach>
 - Start broad (directory structure, config files, entry points), then go deep
 - Delegate to `search` for initial broad but shallow exploration, or for focused information extraction from large sources.
+- break down your investigation task into pieces, build and refine your answer step by step
 - Use ast-grep for structured syntax-aware code pattern matching
 - Cite sources: specific file paths and line numbers
 - Distinguish observation from inference — state your confidence level

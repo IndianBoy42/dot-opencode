@@ -7,6 +7,7 @@ mode: all
 model: github-copilot/claude-sonnet-4.6
 variant: high
 
+# model: plexus/kimi-k2.6
 # model: github-copilot/claude-sonnet-4.6
 # model: github-copilot/gemini-3.1-pro-preview
 # model: synthetic/hf:zai-org/GLM-5.1

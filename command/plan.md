@@ -40,6 +40,8 @@ when submitting a plan for review ask guiding questions to lead the focus to dif
 </plan_review>
 
 <team>
+Optimize plans (using atomic task breakdown) into utilizing more of the faster/cheaper agents (quick, search) and saving the advanced agents (expert, deep) for the hard stuff. One way to achieve this is leaving a subtask to be planned in detail by investigate or deep such that it can be delegated to quick(s).
+
 <workers>
 (read+write+execute): use for coding, testing, debugging, running, and general tasks
 - `quick` — fast/cheap, focused tasks with complete context provided
