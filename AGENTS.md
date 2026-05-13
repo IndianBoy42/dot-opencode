@@ -56,7 +56,6 @@ Never assume what you can instead find out. Self-reasoning and inherent knowledg
 use the websearch tools given to you. explore the systems and documentation available locally. use codemode for experimentation and checking.
  - when tasked with researching other opensource projects, clone them (shallow) to `/tmp/` for easier exploration. note this in your output so that future agents can make use of it
 
-don't try to overthink or overplan an implementation task, do the work, use the environment (linters, checkers, build system, tests, etc) as feedback to correct yourself
 </grounding>
 
 <codemode>

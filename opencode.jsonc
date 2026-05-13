@@ -42,6 +42,10 @@
     "general": {
       "mode": "primary",
     },
+    "compaction": {
+      // "model": "plexus/deepseek-v4-pro"
+      "model": "plexus/kimi-k2.6",
+    },
   },
   "plugin": [
     "@tarquinen/opencode-dcp@latest",

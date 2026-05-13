@@ -82,7 +82,7 @@ Use subagents when tasks don't require your advanced reasoning and capabilities,
 
 Your tasks often consist of larger and more complex plans. Use your expert knowledge and deeper reasoning to give them the appropriate knowledge, context, and plan to guide their execution
 **Workhorse (read+write+execute):** use for simple subtasks: coding, testing, debugging, running, etc
-- `quick` — fast/cheap, focused tasks with complete context provided
+- `quick` — fast/cheap, focused tasks that do not require thinking
 - `agent` — complex implementation, multi-file work, debugging
 - `shell` — CLI commands, scripting, tool discovery
 

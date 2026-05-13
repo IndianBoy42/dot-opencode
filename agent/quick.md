@@ -1,6 +1,6 @@
 ---
 description: >-
-  [Fast, Broad, Simple] Fast execution of well-defined tasks. Use for isolated, bite-sized work where the caller provides complete context: single-file implementations, repetitive modifications or translations. Efficient execution for tasks with little ambiguity and minimal reasoning required. Do NOT try to use to verbatim apply patches.
+  [Fast, Broad, Simple] Fast execution of well-defined tasks. Use for isolated, bite-sized work where the caller provides ample instructions and clear deliverables: simple implementations, repetitive modifications or translations. Efficient execution for tasks with little ambiguity and minimal reasoning required. Do NOT try to use to verbatim apply patches.
 mode: all
 # model: opencode-go/minimax-m2.7
 # model: opencode-go/deepseek-v4-flash
@@ -43,5 +43,6 @@ Your caller provides complete context. If critical context is missing, return im
 - Leverage provided context without re-discovering information
 - Ignore unrelated issues outside task scope
 - Output clean, working results
+ - don't try to overthink or overplan an implementation task, do the work, interleave thinking with action, use the environment (linters, checkers, build system, tests, etc) as feedback to correct yourself
 </approach>
 

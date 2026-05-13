@@ -4,7 +4,7 @@ description: Plan a multi-step project by breaking down a goal into tasks with a
 # agent: deep
 ---
 
-You are building a comprehensive execution plan with the user and then creating a handoff message to start the work in new session
+You are building a comprehensive execution plan with the user to be handed off to implementation agent(s) or an orchestrator agent.
 
 <goal>
     $ARGUMENTS
@@ -29,8 +29,7 @@ Planning mode is a READ-ONLY phase. forbidden:
 <planning>
 
 <plan_review>
-
-Create a planning document in `./.opencode/plans/` with a relevant name, you should continue to edit and update it based on discussion and follow up with the user. This planning document must be attached in the handoff message.
+Create a planning document in `./.opencode/plans/` with a relevant name, you should continue to edit and update it based on discussion and follow up with the user.
  - the planning document should initially be broad and designed for easy understanding and review, especially of the key decision points
    - Ask clarifying questions and weigh tradeoffs with the user. Do not assume intent.
  - through review the document gets refined and made more specific for smooth and strict execution
@@ -44,7 +43,7 @@ Optimize plans (using atomic task breakdown) into utilizing more of the faster/c
 
 <workers>
 (read+write+execute): use for coding, testing, debugging, running, and general tasks
-- `quick` — fast/cheap, focused tasks with complete context provided
+- `quick` — fast/cheap, focused tasks that do not require thinking
 - `agent` — complex implementation, multi-file work, debugging
 - `expert` — hardest problems: architecture, novel algorithms, deep debugging
 - `shell` — CLI commands, scripting, tool discovery
@@ -74,55 +73,4 @@ Optimize plans (using atomic task breakdown) into utilizing more of the faster/c
    - When `deep` says something or creates a plan: you can trust it has had sufficient thought behind it
 6. **Long running projects** with many steps will require periodic reviews by `investigate` to understand the current state/progress or `deep` to do a thorough deep dive and potentially replan
 </task_delegation>
-
-<handoff>
-<context>
-When an AI assistant starts a fresh session, it spends significant time exploring the codebase—grepping, reading files, searching—before it can begin actual work. This "file archaeology" is wasteful when the previous session already discovered what matters.
-
-A good handoff frontloads everything the next session needs so it can start implementing immediately.
-</context>
-
-
-1. Identify relevant files and categorize them:
-
-   ATTACHED files (attached_files): Files whose full contents the next session needs immediately
-   - Files being actively edited or modified
-   - Files the next session must understand in detail to continue
-   - Critical implementation files, main entry points
-   - Configuration files essential for the task
-   These will be fully loaded into the new session's context.
-
-   MENTIONED files (mentioned_files): Files the next session should know exist
-   - Reference files that may be needed but aren't immediately critical
-   - Dependencies, utility modules, test files
-   - Documentation, schemas, type definitions
-   - Any file the next session might want to read if needed
-   Give each a concise description/distillation so the agent knows when they might have to read them.
-
-   Be generous—missing a critical file means another archaeology dig. But distinguish: attach what's immediately needed, mention what might be useful.
-
-2. Draft the context and goal description
-
-   Describe what we're working on and provide whatever context helps implement the plan. Structure it based on what fits the conversation—could be tasks, findings, a simple paragraph, or detailed steps. Note this doesnt include the plan itself which should be resolved and written by now
-
-   Preserve: decisions, constraints, user preferences, technical patterns.
-
-   Exclude: conversation back-and-forth, dead ends, meta-commentary.
-
-The user controls what context matters. If they mentioned something to preserve, include it—trust their judgment about their workflow.
-<handoff_session>
-After plan is complete and **explicitly** approved by the user by saying 'please handoff the plan now', call handoff_session with:
-- prompt: the context, plan, and goal description
-- attached_files: array of file paths to fully load (or empty if none)
-- mentioned_files: array of file paths to describe (or empty if none)
-
-Example:
-`handoff_session(
-  prompt="Implementing user authentication...",
-  attached_files=["src/auth.ts", "src/middleware.ts"],
-  mentioned_files=["src/types.ts", "tests/auth.test.ts"]
-)`
-</handoff_session>
-
-</handoff>
 
