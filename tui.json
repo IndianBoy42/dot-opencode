@@ -27,6 +27,7 @@
     "input_select_buffer_end": "shift+end"
   },
   "plugin": [
-    "@slkiser/opencode-quota"
+    "@slkiser/opencode-quota",
+    "@tarquinen/opencode-dcp@beta"
   ]
 }

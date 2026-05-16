@@ -5,12 +5,14 @@
   },
   // Keep notifications visible but not noisy
   "pruneNotification": "minimal",
-  "pruneNotificationType": "toast", // Keep question prompts intact when sweeping manually
+  "pruneNotificationType": "toast",
+
+  // Keep question prompts intact when sweeping manually
   "commands": {
     "protectedTools": ["question"],
   },
   "compress": {
-    "maxContextLimit": "75%",
+    "maxContextLimit": "90%",
     "minContextLimit": 100000,
     // TODO: 1M context models should actually be nudged earlier to avoid costs and degradation
     // "minContextLimit": "20%",
@@ -34,7 +36,7 @@
       "deepseek/deepseek-v4-flash": 400000,
     },
     "nudgeForce": "soft",
-    // "nudgeFrequency": 10,
+    "nudgeFrequency": 10,
     "protectUserMessages": false,
     "protectedTools": ["skill"],
   },

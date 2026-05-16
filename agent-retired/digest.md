@@ -32,6 +32,7 @@ permission:
     "find *": allow
     "grep *": allow
     "wc *": allow
+    "sed *": allow
     "tree *": allow
     "head *": allow
     "tail *": allow

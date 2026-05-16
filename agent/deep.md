@@ -40,6 +40,7 @@ permission:
     "find *": allow
     "grep *": allow
     "wc *": allow
+    "sed *": allow
     "tree *": allow
     "head *": allow
     "tail *": allow
@@ -95,10 +96,10 @@ Be careful in managing the context history to focus on the high-level and comple
 5. **Recommend** a specific approach with rationale and implementation guidance
 </reasoning_approach>
 
-<read_agents>
+<agents>
 use for reviews, planning, search and exploration without polluting your context (so you can focus on the deep reasoning and planning task)
 - `search` — targeted/initial codebase exploration, fast single-document Q&A, quick lookups, and summarization, and fast scan of lots of content (logs, dumps, long docs) [long context, low reasoning]
- - There is no point asking it to read and return all lines from a file, ask it something
+  - There is no point asking it to read and return all lines from a file, or do a search and return all results: ask it something that reduces your need to see the file/search results directly
 - `investigate` — (more complex) research requiring synthesizing findings from many sources, complicated architecture understanding [long context, high reasoning]
 - `image` — visual/multimodal analysis (screenshots, diagrams, charts)
-</read_agents>
+</agents>

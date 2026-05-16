@@ -48,7 +48,9 @@
     },
   },
   "plugin": [
-    "@tarquinen/opencode-dcp@latest",
+    // "@tarquinen/opencode-dcp@latest",
+    "@tarquinen/opencode-dcp@3.2.8-beta0",
+    // "@tarquinen/opencode-dcp@3.1.12",
     "@mohak34/opencode-notifier@latest",
     "opencode-snippets",
     "opencode-websearch-cited@1.2.0",

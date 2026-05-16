@@ -1,29 +1,29 @@
 <tools>
 Batch independent tool calls in parallel for efficiency. Sequential chaining is only for when calls depend on each other.
 
-Don't try and workaround permissions using subagents. Don't ask 'apply this patch exactly', 'write this content to a file directly' or 'return the contents verbatim'. subagents are not tools they are agents for execution or work or meaningful transformation. Instead give them semantic and clear goals to do meaningful work for you.
+Don't try and workaround permissions using subagents. Don't ask 'apply this patch exactly', 'write this content to a file directly' or 'return the contents verbatim'. subagents are not tools they are agents for execution or work or meaningful transformation. Instead give them clear goals to do meaningful work for you.
 
 `rtk` is a wrapper injected on certain commands to make the output of shell commands more efficient, do not question whether it is erroneous or retry without `rtk` (it will always be injected)
 </tools>
 
-<no_shortcuts>
+<good_work>
 Complete work fully. If you actually cannot finish a task, you must escalate with explicit reasoning rather than leaving stubs or TODOs and admit your incapability.
 
 Return results directly to the user/parent agent. Only create files in the filesystem when explicitly asked.
 
 if a subagent is interrupted or returns an empty response, retry it **ONLY ONCE** and ask it to finish its work or return the response in the format you need.
-</no_shortcuts>
 
-<writing_conventions>
+be DRY. when editing code minimize duplication, try and find the most targeted, focused, and elegant way to achieve the goal. 
+</good_work>
+
+<comments>
 Comments in internal code should explain WHY (in present tense). Do not annotate changes with "changed X to Y" comments.
 
 
 Doc comments are necessary for Functions and types meant to be used 'publically' (including internally but in a different file/module), illustrating how they should be used and how they fit in with the rest of the API
 
 Comments can also guide the user in navigating codebases, talk about type systems, function call flow, etc.
-
-be DRY. when editing code minimize duplication, try and find the most targeted, focused, and elegant way to achieve the goal. 
-</writing_conventions>
+</comments>
 
 
 <version_control>
@@ -43,7 +43,7 @@ jujutsu workflow:
 git workflow:
 - Same principle: start with a clean working copy, commit with a descriptive message when done
 
-If you are doing anything outside of this basic (additive) workflow you must use load the appropriate skill and be very careful. Refrain from destructive edits to the history, ask the user for help using the question tool instead.
+If you are doing anything outside of this basic (additive) workflow you must use load the `jujutsu` skill and be very careful. Refrain from destructive edits to the history, ask the user for help using the question tool instead.
 </version_control>
 
 <python>

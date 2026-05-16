@@ -6,7 +6,8 @@
   // Prefer providers that charge by request instead of tokens
   "historian": {
     // "model": "github-copilot/gpt-5.4",
-    "model": "github-copilot/claude-sonnet-4.6",
-    "fallback_models": ["opencode-go/glm-5.1"],
+    // "model": "plexus/kimi-k2.6",
+    "model": "plexus/deepseek-v4-flash",
+    "fallback_models": ["plexus/kimi-k2.6"],
   },
 }
