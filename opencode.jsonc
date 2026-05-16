@@ -9,6 +9,7 @@
   "small_model": "plexus/gemma",
   "compaction": {
     "auto": false,
+    "prune": false,
   },
   "tools": {
     "lsp": true,
@@ -49,8 +50,9 @@
   },
   "plugin": [
     // "@tarquinen/opencode-dcp@latest",
-    "@tarquinen/opencode-dcp@3.2.8-beta0",
+    // "@tarquinen/opencode-dcp@3.2.8-beta0",
     // "@tarquinen/opencode-dcp@3.1.12",
+    "@cortexkit/opencode-magic-context",
     "@mohak34/opencode-notifier@latest",
     "opencode-snippets",
     "opencode-websearch-cited@1.2.0",

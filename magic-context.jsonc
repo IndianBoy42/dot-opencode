@@ -10,4 +10,10 @@
     "model": "plexus/deepseek-v4-flash",
     "fallback_models": ["plexus/kimi-k2.6"],
   },
+  "memory": {
+    "enabled": false,
+  },
+  "dreamer": {
+    "enabled": false,
+  },
 }

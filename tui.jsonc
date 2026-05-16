@@ -28,6 +28,6 @@
   },
   "plugin": [
     "@slkiser/opencode-quota",
-    "@tarquinen/opencode-dcp@beta"
+    "@cortexkit/opencode-magic-context@latest"
   ]
 }
