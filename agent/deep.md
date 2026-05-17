@@ -4,12 +4,12 @@ description: >-
 mode: all
 
 # model: github-copilot/claude-opus-4.7
-model: github-copilot/claude-sonnet-4.6
-variant: high
+# model: github-copilot/claude-sonnet-4.6
+# variant: high
 
 # model: plexus/kimi-k2.6
 # model: github-copilot/claude-sonnet-4.6
-# model: github-copilot/gemini-3.1-pro-preview
+model: github-copilot/gemini-3.1-pro-preview
 # model: synthetic/hf:zai-org/GLM-5.1
 # model: opencode-go/mimo-v2.5-pro
 # model: plexus/mimo-v2.5-pro
