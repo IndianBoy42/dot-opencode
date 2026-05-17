@@ -119,6 +119,45 @@ function mapModel(model: PlexusModel): Record<string, unknown> {
   return entry
 }
 
+function cacheDir(): string {
+  const xdg = typeof process !== "undefined" ? process.env.XDG_DATA_HOME : undefined
+  const home = typeof process !== "undefined" ? process.env.HOME : undefined
+  return xdg ? `${xdg}/opencode` : `${home}/.local/share/opencode`
+}
+
+const CACHE_FILE = "plexus-models.json"
+
+async function readCache(): Promise<PlexusModelsResponse | null> {
+  try {
+    return (await Bun.file(`${cacheDir()}/${CACHE_FILE}`).json()) as PlexusModelsResponse
+  } catch {
+    return null
+  }
+}
+
+async function writeCache(data: PlexusModelsResponse): Promise<void> {
+  try {
+    const dir = cacheDir()
+    await Bun.write(`${dir}/${CACHE_FILE}`, JSON.stringify(data, null, 2))
+  } catch (err) {
+    console.warn(`[plexus-plugin] Failed to write cache: ${(err as Error).message}`)
+  }
+}
+
+function applyModels(config: Record<string, unknown>, providerName: string, modelsConfig: Record<string, unknown>) {
+  const providers = (config.provider ?? {}) as Record<string, unknown>
+  const existing = (providers[providerName] as Record<string, unknown> | undefined) ?? {}
+  const existingModels = (existing.models as Record<string, unknown> | undefined) ?? {}
+
+  providers[providerName] = {
+    ...existing,
+    models: { ...existingModels, ...modelsConfig },
+  }
+
+  if (!config.provider) config.provider = {} as Record<string, ProviderConfig>
+  Object.assign(config.provider, providers)
+}
+
 export const PlexusPlugin: Plugin = async () => {
   const LOG = "[plexus-plugin]"
 
@@ -155,49 +194,37 @@ export const PlexusPlugin: Plugin = async () => {
       const { name: providerName, cfg, baseUrl } = provider
       const modelsUrl = `${baseUrl}/models`
 
-      let res: Response
+      let body: PlexusModelsResponse | null = null
       try {
-        res = await fetch(modelsUrl)
+        const res = await fetch(modelsUrl)
+        if (res.ok) {
+          body = (await res.json()) as PlexusModelsResponse
+        } else {
+          console.warn(`${LOG} GET ${modelsUrl} returned ${res.status}`)
+        }
       } catch (err) {
-        console.warn(`${LOG} Could not reach ${modelsUrl} — skipping model sync (${(err as Error).message})`)
-        return
+        console.warn(`${LOG} Could not reach ${modelsUrl} (${(err as Error).message})`)
       }
 
-      if (!res.ok) {
-        console.warn(`${LOG} GET ${modelsUrl} returned ${res.status} — skipping model sync`)
-        return
+      // On success, cache and apply; on failure, fall back to cached data
+      if (body?.data?.length) {
+        await writeCache(body)
+      } else {
+        console.warn(`${LOG} No models from API — trying cache`)
+        body = await readCache()
       }
 
-      let body: PlexusModelsResponse
-      try {
-        body = (await res.json()) as PlexusModelsResponse
-      } catch {
-        console.warn(`${LOG} Invalid JSON from ${modelsUrl} — skipping model sync`)
-        return
-      }
-
-      const models = body?.data ?? []
-      if (!models.length) {
-        console.warn(`${LOG} No models returned from ${modelsUrl} — skipping`)
+      if (!body?.data?.length) {
+        console.warn(`${LOG} No models available (API or cache) — skipping`)
         return
       }
 
       const modelsConfig: Record<string, unknown> = {}
-      for (const m of models) {
+      for (const m of body.data) {
         modelsConfig[m.id] = mapModel(m)
       }
 
-      const providers = (config.provider ?? {}) as Record<string, unknown>
-      const existing = (providers[providerName] as Record<string, unknown> | undefined) ?? {}
-      const existingModels = (existing.models as Record<string, unknown> | undefined) ?? {}
-
-      providers[providerName] = {
-        ...existing,
-        models: { ...existingModels, ...modelsConfig },
-      }
-
-      if (!config.provider) config.provider = {} as Record<string, ProviderConfig>
-      Object.assign(config.provider, providers)
+      applyModels(config, providerName, modelsConfig)
     },
   }
 }
