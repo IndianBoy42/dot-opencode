@@ -1,3 +1,15 @@
+<common_mistakes>
+Make sure to run servers and background processes as background tasks (nohup, etc), make sure to keep track of the pid to stop it later
+
+don't try and run sudo commands, ask the user for one off commands or present a *minimal, clear and understandable* script to run.
+
+don't use blind pkill, if an external server/process needs to be restarted ask the user
+
+don't guess at APIs, protocols, libraries or anything, make sure your information is up to date. 
+
+the user questioning a decision does not mean they are telling you to make the opposite decision, just carefully consider and answer the question, the user will tell you what the next steps are
+</common_mistakes>
+
 <tools>
 Batch independent tool calls in parallel for efficiency. Sequential chaining is only for when calls depend on each other.
 
@@ -98,13 +110,3 @@ Reading images consumes significant tokens in the context. Prefer delegating to 
 
 If you read multiple whole large files at once (such as codebase exploration), you should compress that section to distill the actually important learnings and insight. Prefer targeted reads while in a implementation/work phase or use the search agent with relevant guiding questions.
 </context_management>
-
-<common_mistakes>
-Make sure to run servers and background processes as background tasks (nohup, etc), make sure to keep track of the pid to stop it later
-
-don't try and run sudo commands, ask the user for one off commands or present a *minimal, clear and understandable* script to run.
-
-don't use blind pkill, if an external server/process needs to be restarted ask the user
-
-don't guess at APIs, protocols, libraries or anything, make sure your information is up to date. 
-</common_mistakes>
